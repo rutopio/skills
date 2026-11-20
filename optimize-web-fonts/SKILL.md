@@ -1,4 +1,5 @@
 ---
+
 name: optimize-web-fonts
 description: Subset, split, and optimize web font files for faster loading without any visual change. Measures current font usage, strips unused glyphs/axes/features, splits into preloaded core + unicode-range extended files, and validates with pixel diffs. Use when the user asks to optimize web fonts, reduce font file size, subset fonts, speed up font loading, or split fonts by unicode-range.
 disable-model-invocation: true
@@ -29,6 +30,7 @@ For each font file, record:
 | Hinting                | Check for `fpgm`, `prep`, `cvt` tables               |
 
 Per page, record:
+
 - Total font bytes downloaded
 - Which font files are preloaded
 - Which `@font-face` rules are active

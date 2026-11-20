@@ -1,4 +1,5 @@
 ---
+
 name: ship-checklist
 description: Pre-launch checklist for shipping a website. Covers layout bugs, mobile optimization, SEO, accessibility, broken links, favicons, meta tags, Open Graph, error handling, analytics, and legal pages. Use before deploying a site to production, going live, making a site public, or whenever the user asks for a launch checklist or pre-ship review.
 disable-model-invocation: true

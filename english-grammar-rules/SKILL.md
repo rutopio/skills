@@ -1,4 +1,5 @@
 ---
+
 name: english-grammar-rules
 description: Review and enforce English grammar and notation rules covering the Oxford comma, semicolons, em dashes, hyphens, smart quotes, split infinitives, double negatives, irregular plurals, conditional mood, collective noun agreement, "only" placement, contractions, Latin abbreviations, number/date formatting, and ampersands. Use when the user asks to proofread English text, check grammar, review writing style, or enforce punctuation conventions.
 disable-model-invocation: true
@@ -89,18 +90,18 @@ I don't want any of that.
 
 Some English nouns do not follow the regular "-s"/"-es" plural pattern. Common irregular plurals to watch for:
 
-| Singular | Plural | Pattern |
-|----------|--------|---------|
-| child | children | -ren suffix |
-| ox | oxen | -en suffix |
-| phenomenon | phenomena | Greek origin |
-| criterion | criteria | Greek origin |
-| datum | data | Latin origin |
-| mouse | mice | vowel change |
-| tooth | teeth | vowel change |
-| person | people | suppletive |
-| cactus | cacti | Latin origin |
-| appendix | appendices | Latin origin |
+| Singular   | Plural     | Pattern      |
+| ---------- | ---------- | ------------ |
+| child      | children   | -ren suffix  |
+| ox         | oxen       | -en suffix   |
+| phenomenon | phenomena  | Greek origin |
+| criterion  | criteria   | Greek origin |
+| datum      | data       | Latin origin |
+| mouse      | mice       | vowel change |
+| tooth      | teeth      | vowel change |
+| person     | people     | suppletive   |
+| cactus     | cacti      | Latin origin |
+| appendix   | appendices | Latin origin |
 
 When reviewing text, flag any regularized form of these words (e.g., "phenomenons", "criterions", "childs").
 
@@ -175,11 +176,11 @@ I went home-late [WRONG -- hyphen has no business here]
 
 Always use curly / typographic quotes in any text intended to be permanent or professional. Straight (dumb) quotes are typewriter relics.
 
-| Character | Name | Use |
-|-----------|------|-----|
-| ‘ ’ | Single curly quotes | Quotation inside a quotation, or possessive in some styles |
-| “ ” | Double curly quotes | Primary quotation marks |
-| ' " | Straight / dumb quotes | Never in finished prose |
+| Character | Name                   | Use                                                        |
+| --------- | ---------------------- | ---------------------------------------------------------- |
+| ‘ ’       | Single curly quotes    | Quotation inside a quotation, or possessive in some styles |
+| “ ”       | Double curly quotes    | Primary quotation marks                                    |
+| ' "       | Straight / dumb quotes | Never in finished prose                                    |
 
 ```
 -- WRONG (straight quotes):
@@ -211,14 +212,14 @@ Also avoid "should've", "could've", "would've" -- write "should have", "could ha
 
 Do not use Latin abbreviations in prose. They confuse screen readers and some human readers.
 
-| Instead of | Write |
-|------------|-------|
-| e.g. | for example, such as |
-| i.e. | that is, meaning |
-| etc. | and so on, among others |
-| N.B. | note, importantly |
-| viz. | namely |
-| vs. | against, compared with (or "versus" if needed) |
+| Instead of | Write                                          |
+| ---------- | ---------------------------------------------- |
+| e.g.       | for example, such as                           |
+| i.e.       | that is, meaning                               |
+| etc.       | and so on, among others                        |
+| N.B.       | note, importantly                              |
+| viz.       | namely                                         |
+| vs.        | against, compared with (or "versus" if needed) |
 
 The abbreviated forms are acceptable in parenthetical notes, footnotes, and technical tables where space is constrained.
 

@@ -1,4 +1,5 @@
 ---
+
 name: clean-comments
 description: Audit and clean up redundant, outdated, or trivial code comments across a repository. Reads every source file, evaluates each comment against strict quality rules, and removes or rewrites those that add no value. Use when the user asks to clean up comments, review comment quality, remove redundant comments, or optimize code documentation.
 disable-model-invocation: true

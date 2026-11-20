@@ -1,4 +1,5 @@
 ---
+
 name: plain-english-style
 description: Write and edit in plain English style -- active voice, front-loaded content, sentence case, no bold or italics for emphasis, and accessible formatting. Based on GOV.UK / GDS content design principles. Use when writing or editing reports, research write-ups, guidance, documentation, summaries, or any prose where clarity and accessibility matter.
 disable-model-invocation: true
@@ -46,20 +47,20 @@ Keep sentences short -- about 15 to 20 words, never more than about 25. Keep par
 
 Use everyday words. Replace jargon and formal synonyms with plain alternatives:
 
-| Instead of | Write |
-|------------|-------|
-| utilise, leverage | use |
-| facilitate, empower | help |
-| collaborate, liaise, engage with | work with |
-| deliver (a service) | make, provide, give |
-| in relation to, with regard to | about |
-| in order to | so, to |
-| commence | start |
-| terminate | end |
-| purchase | buy |
-| sufficient | enough |
-| tackle, combat | solve, fix, deal with |
-| impact on (as verb) | effect on, affect |
+| Instead of                       | Write                 |
+| -------------------------------- | --------------------- |
+| utilise, leverage                | use                   |
+| facilitate, empower              | help                  |
+| collaborate, liaise, engage with | work with             |
+| deliver (a service)              | make, provide, give   |
+| in relation to, with regard to   | about                 |
+| in order to                      | so, to                |
+| commence                         | start                 |
+| terminate                        | end                   |
+| purchase                         | buy                   |
+| sufficient                       | enough                |
+| tackle, combat                   | solve, fix, deal with |
+| impact on (as verb)              | effect on, affect     |
 
 ### Words and Phrases to Avoid
 

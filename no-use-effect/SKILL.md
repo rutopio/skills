@@ -1,4 +1,5 @@
 ---
+
 name: no-use-effect
 description: Audit React codebases for unnecessary, avoidable, or misused useEffect calls and refactor them to cleaner primitives. Use when the user asks to review useEffect usage, clean up effects, reduce effect-driven bugs, or enforce a no-useEffect policy.
 disable-model-invocation: true
@@ -58,8 +59,12 @@ useEffect(() => {
   let cancelled = false;
   fetch(`/api/users/${id}`)
     .then((r) => r.json())
-    .then((data) => { if (!cancelled) setUser(data); });
-  return () => { cancelled = true; };
+    .then((data) => {
+      if (!cancelled) setUser(data);
+    });
+  return () => {
+    cancelled = true;
+  };
 }, [id]);
 
 // GOOD: React Query / SWR / RTK Query
@@ -99,7 +104,7 @@ useEffect(() => {
 }, [postId]);
 
 // GOOD: Let React remount with key
-<PostEditor key={postId} postId={postId} />
+<PostEditor key={postId} postId={postId} />;
 ```
 
 When a prop change means "start fresh," give the component a `key` so React unmounts and remounts it with clean state.
