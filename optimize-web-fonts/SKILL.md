@@ -20,13 +20,13 @@ If an optimization would change rendering, report what it saves and what it chan
 
 For each font file, record:
 
-| Metric | How |
-|--------|-----|
-| File size | `ls -lh` or `wc -c` |
-| Glyph count | `pyftsubset --text=""` dry-run or `fonttools ttx -l` |
-| Variable axes & ranges | `fonttools varLib.instancer` / inspect `fvar` table |
-| OpenType features | Inspect `GSUB`/`GPOS` tables |
-| Hinting | Check for `fpgm`, `prep`, `cvt` tables |
+| Metric                 | How                                                  |
+| ---------------------- | ---------------------------------------------------- |
+| File size              | `ls -lh` or `wc -c`                                  |
+| Glyph count            | `pyftsubset --text=""` dry-run or `fonttools ttx -l` |
+| Variable axes & ranges | `fonttools varLib.instancer` / inspect `fvar` table  |
+| OpenType features      | Inspect `GSUB`/`GPOS` tables                         |
+| Hinting                | Check for `fpgm`, `prep`, `cvt` tables               |
 
 Per page, record:
 - Total font bytes downloaded
@@ -60,10 +60,10 @@ Fonts licensed under the SIL Open Font License with a Reserved Font Name **must 
 
 Split each font into two files:
 
-| File | Contents | Loading |
-|------|----------|---------|
-| **Core** | ASCII (U+0020–007E) + common punctuation: curly quotes (`''""`), dashes (`–—`), ellipsis (`…`), bullet (`•`) | `<link rel="preload">` |
-| **Extended** | Remaining subsetted characters (accented Latin, symbols, etc.) | `@font-face` with `unicode-range` — only downloads when a page needs it |
+| File         | Contents                                                                                                     | Loading                                                                 |
+| ------------ | ------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------- |
+| **Core**     | ASCII (U+0020–007E) + common punctuation: curly quotes (`''""`), dashes (`–—`), ellipsis (`…`), bullet (`•`) | `<link rel="preload">`                                                  |
+| **Extended** | Remaining subsetted characters (accented Latin, symbols, etc.)                                               | `@font-face` with `unicode-range` — only downloads when a page needs it |
 
 Each file's `unicode-range` descriptor must list **only characters that file actually contains** — no speculative ranges.
 
@@ -85,11 +85,11 @@ Build a visual baseline from the **same content** and diff before vs. after on p
 
 For every visible difference, classify it:
 
-| Category | Action |
-|----------|--------|
-| Content change (unrelated) | Ignore |
-| Regression from optimization | Fix before shipping |
-| Sub-pixel rounding (< 1px, no layout shift) | Note and accept |
+| Category                                    | Action              |
+| ------------------------------------------- | ------------------- |
+| Content change (unrelated)                  | Ignore              |
+| Regression from optimization                | Fix before shipping |
+| Sub-pixel rounding (< 1px, no layout shift) | Note and accept     |
 
 ### Byte Verification
 
