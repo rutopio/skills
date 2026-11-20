@@ -1,6 +1,6 @@
 ---
 name: english-grammar-rules
-description: Review and enforce nuanced English grammar rules covering the Oxford comma, semicolons, em dashes, split infinitives, double negatives, irregular plurals, conditional mood, collective noun agreement, and "only" placement. Use when the user asks to proofread English text, check grammar, review writing style, or enforce punctuation conventions.
+description: Review and enforce nuanced English grammar rules covering the Oxford comma, semicolons, em dashes, hyphens, smart quotes, split infinitives, double negatives, irregular plurals, conditional mood, collective noun agreement, and "only" placement. Use when the user asks to proofread English text, check grammar, review writing style, or enforce punctuation conventions.
 disable-model-invocation: true
 ---
 
@@ -148,6 +148,51 @@ She said I was only wrong.    (= I was merely wrong, nothing worse)
 
 When reviewing text, check whether "only" is adjacent to its intended target. Misplaced "only" is one of the most common sources of unintended ambiguity in English.
 
+## 10. Hyphens
+
+A hyphen has exactly three functions. Do not use it for anything else.
+
+1. **Split a word** across lines (line-break hyphenation).
+2. **Join compound words**: state-of-the-art, well-known, up-to-date.
+3. **Join prefixes to words**: anti-inflammatory, ex-president, mid-century.
+
+A hyphen is **not** a dash. Do not use a hyphen where an en dash (range) or em dash (parenthetical) belongs.
+
+```
+-- Compound modifier before a noun:
+a well-known author          (hyphenated)
+the author is well known     (no hyphen after the noun)
+
+-- Prefix:
+mid-2020s, anti-pattern, ex-CEO
+
+-- NOT a hyphen:
+pages 10-20      [WRONG -- use en dash: pages 10--20]
+I went home-late [WRONG -- hyphen has no business here]
+```
+
+## 11. Smart Quotes (Typographic Quotes)
+
+Always use curly / typographic quotes in any text intended to be permanent or professional. Straight (dumb) quotes are typewriter relics.
+
+| Character | Name | Use |
+|-----------|------|-----|
+| ‘ ’ | Single curly quotes | Quotation inside a quotation, or possessive in some styles |
+| “ ” | Double curly quotes | Primary quotation marks |
+| ' " | Straight / dumb quotes | Never in finished prose |
+
+```
+-- WRONG (straight quotes):
+She said "hello" and I said 'goodbye'.
+
+-- CORRECT (smart quotes):
+She said “hello” and I said ‘goodbye’.
+```
+
+Straight quotes are acceptable in source code, terminal output, and configuration files where typographic characters could cause parsing errors. For foot/inch marks (5'10", 4"x6"), use the prime symbol where available.
+
+Straight quotes are acceptable **only** in source code, terminal output, and configuration files where typographic characters could cause parsing errors.
+
 ## Audit Workflow
 
 When reviewing a piece of English text:
@@ -161,3 +206,5 @@ When reviewing a piece of English text:
 7. **Check conditionals** -- no "would" in "if" clauses.
 8. **Verify collective noun agreement** -- singular for unity, plural for individuals.
 9. **Audit "only" placement** -- must be adjacent to the word it modifies.
+10. **Check hyphens** -- used only for compounds, prefixes, and line breaks; not in place of dashes.
+11. **Enforce smart quotes** -- curly quotes in prose; straight quotes only in code or config.
