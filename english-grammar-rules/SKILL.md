@@ -1,6 +1,6 @@
 ---
 name: english-grammar-rules
-description: Review and enforce nuanced English grammar rules covering the Oxford comma, semicolons, em dashes, hyphens, smart quotes, split infinitives, double negatives, irregular plurals, conditional mood, collective noun agreement, and "only" placement. Use when the user asks to proofread English text, check grammar, review writing style, or enforce punctuation conventions.
+description: Review and enforce English grammar and notation rules covering the Oxford comma, semicolons, em dashes, hyphens, smart quotes, split infinitives, double negatives, irregular plurals, conditional mood, collective noun agreement, "only" placement, contractions, Latin abbreviations, number/date formatting, and ampersands. Use when the user asks to proofread English text, check grammar, review writing style, or enforce punctuation conventions.
 disable-model-invocation: true
 ---
 
@@ -189,9 +189,65 @@ She said "hello" and I said 'goodbye'.
 She said “hello” and I said ‘goodbye’.
 ```
 
-Straight quotes are acceptable in source code, terminal output, and configuration files where typographic characters could cause parsing errors. For foot/inch marks (5'10", 4"x6"), use the prime symbol where available.
+Straight quotes are acceptable **only** in source code, terminal output, and configuration files where typographic characters could cause parsing errors. For foot/inch marks (5'10", 4"x6"), use the prime symbol where available.
 
-Straight quotes are acceptable **only** in source code, terminal output, and configuration files where typographic characters could cause parsing errors.
+## 12. Contractions
+
+Positive contractions are fine for a warmer tone: "we'll", "you'll", "it's", "they're".
+
+**Avoid negative contractions** -- write the full form for clarity:
+
+```
+-- Use:
+cannot, do not, will not, should not, would not, is not
+
+-- Avoid:
+can't, don't, won't, shouldn't, wouldn't, isn't
+```
+
+Also avoid "should've", "could've", "would've" -- write "should have", "could have", "would have". Contracted forms of "have" are frequently misheard and misspelled as "of" ("should of").
+
+## 13. Latin Abbreviations
+
+Do not use Latin abbreviations in prose. They confuse screen readers and some human readers.
+
+| Instead of | Write |
+|------------|-------|
+| e.g. | for example, such as |
+| i.e. | that is, meaning |
+| etc. | and so on, among others |
+| N.B. | note, importantly |
+| viz. | namely |
+| vs. | against, compared with (or "versus" if needed) |
+
+The abbreviated forms are acceptable in parenthetical notes, footnotes, and technical tables where space is constrained.
+
+## 14. Numbers, Dates, and Ranges
+
+**Numbers**: spell out "one"; use numerals from 2 upwards (2, 9, 25, 100). Use the % symbol with numerals (50%, not "fifty percent"). Spell out "million" and "billion" with currency ($5 million, not $5m).
+
+**Dates**: write "4 June 2026" -- no comma, no ordinal suffix ("th", "st"). Use "to" for ranges: "4 to 8 June".
+
+**Times**: write "10am to 11.30am" (no space before am/pm). Use "midday" and "midnight", not "12pm" or "12am".
+
+**Ranges**: always use "to", not a hyphen or en dash, in running text:
+
+```
+-- CORRECT:
+10 to 20 participants
+Monday to Friday
+2020 to 2025
+
+-- WRONG:
+10-20 participants
+Monday-Friday
+```
+
+Hyphens and en dashes for ranges are acceptable only in tables, charts, and compact labels where space is limited.
+
+## 15. Ampersands
+
+Write "and", not "&". The ampersand is acceptable only when it is part of a registered name or logo (e.g., "AT&T", "H&M").
 
 ## Audit Workflow
 
@@ -208,3 +264,7 @@ When reviewing a piece of English text:
 9. **Audit "only" placement** -- must be adjacent to the word it modifies.
 10. **Check hyphens** -- used only for compounds, prefixes, and line breaks; not in place of dashes.
 11. **Enforce smart quotes** -- curly quotes in prose; straight quotes only in code or config.
+12. **Check contractions** -- no negative contractions; no contracted "have" (should've, could've).
+13. **Expand Latin abbreviations** -- no e.g., i.e., etc. in prose.
+14. **Verify number/date format** -- spell out "one", numerals from 2 up, ranges with "to" not hyphens.
+15. **Ampersands** -- "and" in text; "&" only in registered names.
