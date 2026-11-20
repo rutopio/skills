@@ -34,13 +34,13 @@ Everything else has a better alternative.
 ### 1. Derived State — Remove Effects That Compute Values
 
 ```tsx
-// ❌ Effect syncing derived state
+// BAD: Effect syncing derived state
 const [fullName, setFullName] = useState("");
 useEffect(() => {
   setFullName(`${firstName} ${lastName}`);
 }, [firstName, lastName]);
 
-// ✅ Just compute it
+// GOOD: Just compute it
 const fullName = `${firstName} ${lastName}`;
 ```
 
@@ -53,7 +53,7 @@ const sorted = useMemo(() => items.toSorted(compareFn), [items]);
 ### 2. Data Fetching — Use a Query Library
 
 ```tsx
-// ❌ Manual fetch + setState + cleanup flag
+// BAD: Manual fetch + setState + cleanup flag
 useEffect(() => {
   let cancelled = false;
   fetch(`/api/users/${id}`)
@@ -62,7 +62,7 @@ useEffect(() => {
   return () => { cancelled = true; };
 }, [id]);
 
-// ✅ React Query / SWR / RTK Query
+// GOOD: React Query / SWR / RTK Query
 const { data: user } = useQuery({
   queryKey: ["user", id],
   queryFn: () => fetch(`/api/users/${id}`).then((r) => r.json()),
@@ -74,7 +74,7 @@ Query libraries handle caching, deduplication, refetching, race conditions, and 
 ### 3. User Events — Handle in the Handler
 
 ```tsx
-// ❌ State flag + effect indirection
+// BAD: State flag + effect indirection
 const [submitted, setSubmitted] = useState(false);
 useEffect(() => {
   if (submitted) {
@@ -83,7 +83,7 @@ useEffect(() => {
   }
 }, [submitted, data]);
 
-// ✅ Direct handler
+// GOOD: Direct handler
 const handleSubmit = () => postForm(data);
 ```
 
@@ -92,13 +92,13 @@ Clicks, form submissions, keyboard shortcuts — do the work in the event handle
 ### 4. Reset State on Prop Change — Use `key`
 
 ```tsx
-// ❌ Effect to reset state when id changes
+// BAD: Effect to reset state when id changes
 useEffect(() => {
   setComment("");
   setLiked(false);
 }, [postId]);
 
-// ✅ Let React remount with key
+// GOOD: Let React remount with key
 <PostEditor key={postId} postId={postId} />
 ```
 
@@ -107,13 +107,13 @@ When a prop change means "start fresh," give the component a `key` so React unmo
 ### 5. One-Time External Sync — Use `useMountEffect`
 
 ```tsx
-// ❌ Raw useEffect for mount-only logic
+// BAD: Raw useEffect for mount-only logic
 useEffect(() => {
   const sub = externalBus.subscribe(handler);
   return () => sub.unsubscribe();
 }, []);
 
-// ✅ Named intent
+// GOOD: Named intent
 useMountEffect(() => {
   const sub = externalBus.subscribe(handler);
   return () => sub.unsubscribe();
@@ -125,13 +125,13 @@ The only legitimate mount-only side effect (subscribing to an external system, i
 ### 6. Synchronizing with External Systems — `useSyncExternalStore`
 
 ```tsx
-// ❌ Effect to subscribe and push into state
+// BAD: Effect to subscribe and push into state
 useEffect(() => {
   const unsub = store.subscribe(() => setState(store.getSnapshot()));
   return unsub;
 }, []);
 
-// ✅ Built-in React primitive
+// GOOD: Built-in React primitive
 const value = useSyncExternalStore(store.subscribe, store.getSnapshot);
 ```
 
