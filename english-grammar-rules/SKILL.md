@@ -1,17 +1,16 @@
 ---
 
 name: english-grammar-rules
-description: Review and enforce English grammar and notation rules covering the Oxford comma, semicolons, em dashes, hyphens, smart quotes, split infinitives, double negatives, irregular plurals, conditional mood, collective noun agreement, "only" placement, contractions, Latin abbreviations, number/date formatting, and ampersands. Use when the user asks to proofread English text, check grammar, review writing style, or enforce punctuation conventions.
-disable-model-invocation: true
+description: Proofread English grammar and punctuation, and apply the project's house style for dates, numbers, quotation marks, and contractions when requested. Use for English copyediting or style review.
 ---
 
 # English Grammar Rules
 
-A reference of commonly misunderstood or overlooked English grammar rules. When reviewing or producing English text, apply these rules and flag violations.
+Separate grammar errors from house-style preferences. Preserve the author's meaning, voice, dialect, and any publication style guide; flag style choices only when this guide is the requested standard.
 
 ## 1. The Oxford Comma
 
-In a series of three or more items, **always place a comma before the conjunction** to prevent ambiguity.
+For this house style, use a comma before the conjunction in a series of three or more items. Preserve another publication's style when the user provides one.
 
 ```
 -- CORRECT (three separate entities):
@@ -39,14 +38,14 @@ Each clause on either side of the semicolon must be able to stand alone as a com
 
 ## 3. The Em Dash
 
-The em dash (---) is a versatile punctuation mark that can replace parentheses, commas, or colons for stronger emphasis or abrupt interruption.
+The em dash (—) is a versatile punctuation mark that can replace parentheses, commas, or colons for stronger emphasis or abrupt interruption.
 
 ```
 -- Emphasis / elaboration (replaces colon):
-The party was fantastic---I enjoyed every moment.
+The party was fantastic—I enjoyed every moment.
 
 -- Parenthetical insertion (replaces commas or parentheses):
-I bought the groceries---milk, eggs, and bread---at the supermarket.
+I bought the groceries—milk, eggs, and bread—at the supermarket.
 ```
 
 Use an em dash when you want more visual weight than a comma but less formality than a colon.
@@ -72,10 +71,10 @@ He promised to consider all the options carefully.
 
 ## 5. The Double Negative
 
-In standard English, two negatives cancel each other out (making a positive). However, in informal speech and certain dialects, double negatives are used for emphasis.
+Multiple negatives can express different meanings. Negative concord is grammatical in some English dialects; preserve it in quotations and voice. In standard edited prose, check whether a double negative is intentional before changing it.
 
 ```
--- Informal emphasis (non-standard):
+-- Negative concord in some dialects:
 I can't get no satisfaction.    (= I cannot get any satisfaction)
 I don't want none of that.     (= I do not want any of that)
 
@@ -84,7 +83,7 @@ I can't get any satisfaction.
 I don't want any of that.
 ```
 
-**Default**: use standard single-negative form. Only use double negatives when deliberately preserving voice, dialect, or rhetorical tone.
+For standard edited prose, use a single negative unless the second negative is intentional. Preserve dialect and quoted speech.
 
 ## 6. Irregular Plural Nouns
 
@@ -103,7 +102,7 @@ Some English nouns do not follow the regular "-s"/"-es" plural pattern. Common i
 | cactus     | cacti      | Latin origin |
 | appendix   | appendices | Latin origin |
 
-When reviewing text, flag any regularized form of these words (e.g., "phenomenons", "criterions", "childs").
+Flag clear errors such as "childs" or "criterions". Some forms vary by context or dictionary, including "cactuses" and "appendixes"; check before changing them.
 
 ## 7. The Conditional Mood (Subjunctive)
 
@@ -151,7 +150,7 @@ When reviewing text, check whether "only" is adjacent to its intended target. Mi
 
 ## 10. Hyphens
 
-A hyphen has exactly three functions. Do not use it for anything else.
+Hyphens join some compounds and prefixes and can mark line breaks. Follow the publication's style for other uses and distinguish hyphens from en and em dashes.
 
 1. **Split a word** across lines (line-break hyphenation).
 2. **Join compound words**: state-of-the-art, well-known, up-to-date.
@@ -174,13 +173,13 @@ I went home-late [WRONG -- hyphen has no business here]
 
 ## 11. Smart Quotes (Typographic Quotes)
 
-Always use curly / typographic quotes in any text intended to be permanent or professional. Straight (dumb) quotes are typewriter relics.
+Use typographic quotation marks when the publication style and output format call for them. Preserve straight quotes in code, identifiers, data, and text that must be copied exactly.
 
-| Character | Name                   | Use                                                        |
-| --------- | ---------------------- | ---------------------------------------------------------- |
-| ‘ ’       | Single curly quotes    | Quotation inside a quotation, or possessive in some styles |
-| “ ”       | Double curly quotes    | Primary quotation marks                                    |
-| ' "       | Straight / dumb quotes | Never in finished prose                                    |
+| Character | Name                | Use                                                                       |
+| --------- | ------------------- | ------------------------------------------------------------------------- |
+| ‘ ’       | Single curly quotes | Quotation inside a quotation; the right mark also serves as an apostrophe |
+| “ ”       | Double curly quotes | Primary quotation marks                                                   |
+| ' "       | Straight quotes     | Code, identifiers, exact text, or a publication style that uses them      |
 
 ```
 -- WRONG (straight quotes):
@@ -190,13 +189,13 @@ She said "hello" and I said 'goodbye'.
 She said “hello” and I said ‘goodbye’.
 ```
 
-Straight quotes are acceptable **only** in source code, terminal output, and configuration files where typographic characters could cause parsing errors. For foot/inch marks (5'10", 4"x6"), use the prime symbol where available.
+Preserve straight quotes in source code, terminal output, configuration, identifiers, and exact text. For foot/inch marks (5'10", 4"x6"), use prime symbols where the output format supports them.
 
 ## 12. Contractions
 
 Positive contractions are fine for a warmer tone: "we'll", "you'll", "it's", "they're".
 
-**Avoid negative contractions** -- write the full form for clarity:
+**House style:** prefer full negative forms in formal prose when that suits the audience:
 
 ```
 -- Use:
@@ -206,7 +205,7 @@ cannot, do not, will not, should not, would not, is not
 can't, don't, won't, shouldn't, wouldn't, isn't
 ```
 
-Also avoid "should've", "could've", "would've" -- write "should have", "could have", "would have". Contracted forms of "have" are frequently misheard and misspelled as "of" ("should of").
+In formal prose, consider "should have", "could have", and "would have". The forms "should've", "could've", and "would've" are grammatical; "should of" is not.
 
 ## 13. Latin Abbreviations
 
@@ -223,7 +222,7 @@ Do not use Latin abbreviations in prose. They confuse screen readers and some hu
 
 The abbreviated forms are acceptable in parenthetical notes, footnotes, and technical tables where space is constrained.
 
-## 14. Numbers, Dates, and Ranges
+## 14. Numbers, Dates, and Ranges (House Style)
 
 **Numbers**: spell out "one"; use numerals from 2 upwards (2, 9, 25, 100). Use the % symbol with numerals (50%, not "fifty percent"). Spell out "million" and "billion" with currency ($5 million, not $5m).
 
@@ -231,7 +230,7 @@ The abbreviated forms are acceptable in parenthetical notes, footnotes, and tech
 
 **Times**: write "10am to 11.30am" (no space before am/pm). Use "midday" and "midnight", not "12pm" or "12am".
 
-**Ranges**: always use "to", not a hyphen or en dash, in running text:
+**Ranges in this house style**: use "to" in running text:
 
 ```
 -- CORRECT:
@@ -248,7 +247,7 @@ Hyphens and en dashes for ranges are acceptable only in tables, charts, and comp
 
 ## 15. Ampersands
 
-Write "and", not "&". The ampersand is acceptable only when it is part of a registered name or logo (e.g., "AT&T", "H&M").
+In this house style, write "and" in running prose. Keep ampersands in names and exact text (e.g., "AT&T", "H&M").
 
 ## Audit Workflow
 
@@ -263,9 +262,9 @@ When reviewing a piece of English text:
 7. **Check conditionals** -- no "would" in "if" clauses.
 8. **Verify collective noun agreement** -- singular for unity, plural for individuals.
 9. **Audit "only" placement** -- must be adjacent to the word it modifies.
-10. **Check hyphens** -- used only for compounds, prefixes, and line breaks; not in place of dashes.
-11. **Enforce smart quotes** -- curly quotes in prose; straight quotes only in code or config.
-12. **Check contractions** -- no negative contractions; no contracted "have" (should've, could've).
-13. **Expand Latin abbreviations** -- no e.g., i.e., etc. in prose.
-14. **Verify number/date format** -- spell out "one", numerals from 2 up, ranges with "to" not hyphens.
-15. **Ampersands** -- "and" in text; "&" only in registered names.
+10. **Check hyphens** -- distinguish them from en and em dashes; follow the requested style.
+11. **Check quotation marks** -- apply the requested publication style without changing code or exact text.
+12. **Check contractions** -- use the form that fits the audience and requested style.
+13. **Review Latin abbreviations** -- expand them where clarity improves.
+14. **Check number/date format** -- apply this house style only when it is the requested standard.
+15. **Ampersands** -- follow the requested style and preserve names or exact text.

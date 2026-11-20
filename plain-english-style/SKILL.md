@@ -2,14 +2,13 @@
 
 name: plain-english-style
 description: Write and edit in plain English style -- active voice, front-loaded content, sentence case, no bold or italics for emphasis, and accessible formatting. Based on GOV.UK / GDS content design principles. Use when writing or editing reports, research write-ups, guidance, documentation, summaries, or any prose where clarity and accessibility matter.
-disable-model-invocation: true
 ---
 
 # Plain English Style
 
 Open the content up so anyone can understand it the first time they read it -- without losing any of the substance, nuance, or precision. The goal is to open up, not to dumb down.
 
-For grammar and punctuation mechanics (commas, semicolons, dashes, numbers, contractions, etc.), see the `english-grammar-rules` skill.
+For punctuation and number conventions, use the requested publication style. The `english-grammar-rules` skill is optional when the user explicitly wants this repository's English house style.
 
 ## Content Design Principles
 
@@ -41,7 +40,7 @@ Use passive voice only when the actor is genuinely unknown or irrelevant.
 
 ### Sentence Length
 
-Keep sentences short -- about 15 to 20 words, never more than about 25. Keep paragraphs short. If a sentence needs a second read, it is too long.
+Prefer concise sentences and short paragraphs. Split a sentence when readers may need to reread it; keep necessary detail and precision.
 
 ### Word Choice
 
@@ -139,7 +138,7 @@ Before finishing any piece of writing:
 
 1. Is the single most important thing first?
 2. Could a non-expert understand every sentence on first read?
-3. Is every sentence active, short, and one idea?
+3. Are sentences clear and as short as the subject allows? Is the actor named when readers need to know who acted?
 4. Have you removed all bold/italic emphasis, jargon, and marketing language?
 5. Is everything in sentence case with descriptive headings and links?
 6. Could you cut any more words without losing meaning? If yes, cut them.

@@ -1,23 +1,22 @@
 ---
 
 name: typography-rules
-description: Enforce CSS typography conventions for clean, stable text rendering. Covers heading hierarchy through size and weight (no uppercase, no letter-spacing), tabular numbers, text-box-trim, text-wrap balance and pretty, opacity rules, and section structure. Use when the user asks to review typography, fix text styles, enforce typographic consistency, or audit CSS text properties.
-disable-model-invocation: true
+description: Review CSS typography for readable hierarchy, stable numbers, text color, wrapping, and text-box trimming. Use when asked to audit or refine text styles in a web interface.
 ---
 
 # Typography Rules
 
-A strict set of CSS typography conventions. Apply these when writing or reviewing any component's text styles.
+A typography review guide for projects that use these conventions. Apply it when the user asks for typography work, and preserve the project's established design choices where they differ.
 
 ## Heading Hierarchy
 
-Hierarchy comes from **size and weight only**. Do not use other mechanisms to create visual hierarchy.
+Prefer clear size and weight hierarchy. Use uppercase, letter spacing, or eyebrow labels only when they serve a deliberate design or content purpose; check readability and consistency.
 
-| Allowed       | Not allowed                   | Reason                                                              |
-| ------------- | ----------------------------- | ------------------------------------------------------------------- |
-| `font-size`   | `text-transform: uppercase`   | Uppercase destroys word shapes and slows reading                    |
-| `font-weight` | `letter-spacing`              | Handled by the font's optical sizing axis; manual spacing fights it |
-| --            | Eyebrow labels above headings | A section starts with its title, not a category label               |
+| Prefer        | Review carefully              | Reason                                                |
+| ------------- | ----------------------------- | ----------------------------------------------------- |
+| `font-size`   | `text-transform: uppercase`   | All caps can slow reading in long labels              |
+| `font-weight` | Excessive `letter-spacing`    | Spacing needs checking with the actual font           |
+| Clear titles  | Eyebrow labels above headings | Extra labels may duplicate the heading or add clutter |
 
 ```css
 /* BAD */
@@ -43,7 +42,7 @@ Markdown content uses the same styles and colors as the rest of the UI. No speci
 
 ## Text Color: Foreground or Muted
 
-Text is either full foreground or a muted variant. Never use opacity to create intermediate text colors.
+Prefer explicit foreground and muted colors for text. Opacity can change contrast across backgrounds, so verify it on every surface where it is used.
 
 ```css
 /* BAD: opacity creates inconsistent contrast across backgrounds */
@@ -57,11 +56,11 @@ Text is either full foreground or a muted variant. Never use opacity to create i
 }
 ```
 
-Why: opacity interacts with the background, producing different contrast ratios on different surfaces. A named muted color can be checked against WCAG contrast requirements once and trusted everywhere.
+Why: opacity interacts with the background, producing different contrast ratios on different surfaces. A named muted color still needs checking on each surface where it appears.
 
 ## Tabular Numbers
 
-Any number that can change (counters, prices, timers, table columns, progress indicators) must use `font-variant-numeric: tabular-nums` so every digit is the same width. This prevents surrounding text from jumping when values update.
+Numbers that change in a fixed-width space, or align in columns, benefit from `font-variant-numeric: tabular-nums` so digits take equal width. This prevents surrounding text from jumping when values update.
 
 ```css
 .price,
@@ -78,7 +77,7 @@ Static prose numbers in body text (e.g., "the 3 principles") do not need tabular
 
 ## Text Box Trim
 
-Labels and UI elements use `text-box-trim` (where supported) to remove the extra space above and below the text, so the padding you set is the space you see.
+Consider `text-box` trimming for labels and controls when supported and visually helpful. Check alignment and control height with the actual font and browser.
 
 ```css
 .label,
@@ -89,20 +88,26 @@ Labels and UI elements use `text-box-trim` (where supported) to remove the extra
 }
 ```
 
-This trims the leading above the cap height and below the alphabetic baseline. The result: a 32px-tall button with `padding-block: 8px` gives exactly 8px of visible space above and below the text, not 8px plus the font's built-in line-gap.
+This can trim leading above the cap height and below the alphabetic baseline. It does not guarantee a specific visible padding or control height across fonts and browsers.
 
 ### Fallback
 
-`text-box-trim` is not yet supported in all browsers. Provide a fallback that approximates the trim:
+`text-box` is not supported everywhere. Define a usable base style first, then add trimming only where supported:
 
 ```css
 .label {
-  text-box: trim-both cap alphabetic;
-  /* fallback for browsers without support */
-  line-height: 1;
+  line-height: 1.2;
   padding-block: 0.5em;
 }
+
+@supports (text-box: trim-both cap alphabetic) {
+  .label {
+    text-box: trim-both cap alphabetic;
+  }
+}
 ```
+
+Check the resulting height in both cases; `line-height` and padding remain active in supporting browsers.
 
 ## Text Wrap: Balance and Pretty
 
@@ -139,12 +144,10 @@ Do not apply `text-wrap: balance` to long paragraphs -- it is designed for short
 
 ## Audit Checklist
 
-- [ ] No `text-transform: uppercase` anywhere
-- [ ] No manual `letter-spacing` on text (font's optical sizing handles it)
-- [ ] No eyebrow labels before section headings
+- [ ] Uppercase, letter spacing, and eyebrow labels are intentional and readable
 - [ ] Markdown content uses the same styles as the rest of the UI
-- [ ] No `opacity` on text elements for color variation -- use a named muted color
-- [ ] All changing/tabular numbers use `font-variant-numeric: tabular-nums`
-- [ ] Labels and buttons use `text-box: trim-both cap alphabetic` (with fallback)
-- [ ] All headings use `text-wrap: balance`
-- [ ] All paragraphs use `text-wrap: pretty`
+- [ ] Text colors meet contrast needs on their actual backgrounds
+- [ ] Aligned or changing numbers use tabular figures where visual stability needs them
+- [ ] Any `text-box` trimming has a usable fallback and verified control height
+- [ ] Short headings use `text-wrap: balance` where it improves wrapping
+- [ ] Paragraphs use `text-wrap: pretty` where it improves wrapping without unwanted layout effects

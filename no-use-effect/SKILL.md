@@ -1,15 +1,14 @@
 ---
 
 name: no-use-effect
-description: Audit React codebases for unnecessary, avoidable, or misused useEffect calls and refactor them to cleaner primitives. Use when the user asks to review useEffect usage, clean up effects, reduce effect-driven bugs, or enforce a no-useEffect policy.
-disable-model-invocation: true
+description: Audit React effects and remove those used for derived state, user events, or avoidable state resets. Keep effects that synchronize with external systems. Use when asked to review or refactor useEffect usage.
 ---
 
-# No useEffect
+# Review React Effects
 
-## Why Ban useEffect
+## Why Review Effects
 
-Most `useEffect` calls compensate for something React already provides a better primitive for. Direct usage leads to:
+Effects used for derived state or events often cause:
 
 - **Brittleness** — dependency arrays hide coupling; unrelated refactors silently break effect behavior.
 - **Infinite loops** — `state update → render → effect → state update` cycles, especially when deps are "fixed" one at a time.
@@ -19,16 +18,7 @@ Most `useEffect` calls compensate for something React already provides a better 
 
 ## The Rule
 
-**Never call `useEffect` directly.** For the rare one-time external sync on mount, use a named wrapper:
-
-```typescript
-export function useMountEffect(effect: () => void | (() => void)) {
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  useEffect(effect, []);
-}
-```
-
-Everything else has a better alternative.
+Use an Effect when a component must synchronize with an external system, such as a browser API, third-party widget, or subscription. Include every reactive value it reads in the dependency list and clean up the previous synchronization. Do not hide dependencies behind a mount-only wrapper.
 
 ## Refactoring Playbook
 
@@ -51,10 +41,10 @@ If the derivation is expensive, wrap it in `useMemo`:
 const sorted = useMemo(() => items.toSorted(compareFn), [items]);
 ```
 
-### 2. Data Fetching — Use a Query Library
+### 2. Data Fetching — Use the Existing Data Layer
 
 ```tsx
-// BAD: Manual fetch + setState + cleanup flag
+// Manual fetches need cleanup and race-condition handling
 useEffect(() => {
   let cancelled = false;
   fetch(`/api/users/${id}`)
@@ -67,14 +57,14 @@ useEffect(() => {
   };
 }, [id]);
 
-// GOOD: React Query / SWR / RTK Query
+// One option when the project already uses a query library
 const { data: user } = useQuery({
   queryKey: ["user", id],
   queryFn: () => fetch(`/api/users/${id}`).then((r) => r.json()),
 });
 ```
 
-Query libraries handle caching, deduplication, refetching, race conditions, and loading/error states out of the box.
+A framework loader or the project's existing query layer can handle caching, refetching, and race conditions. Do not add a dependency when the current data-loading approach already handles these needs.
 
 ### 3. User Events — Handle in the Handler
 
@@ -109,23 +99,16 @@ useEffect(() => {
 
 When a prop change means "start fresh," give the component a `key` so React unmounts and remounts it with clean state.
 
-### 5. One-Time External Sync — Use `useMountEffect`
+### 5. External Synchronization — Keep the Effect
 
 ```tsx
-// BAD: Raw useEffect for mount-only logic
 useEffect(() => {
   const sub = externalBus.subscribe(handler);
   return () => sub.unsubscribe();
-}, []);
-
-// GOOD: Named intent
-useMountEffect(() => {
-  const sub = externalBus.subscribe(handler);
-  return () => sub.unsubscribe();
-});
+}, [externalBus, handler]);
 ```
 
-The only legitimate mount-only side effect (subscribing to an external system, initializing a third-party SDK) goes through `useMountEffect` so the codebase has zero direct `useEffect` calls to grep for.
+If `handler` changes, the subscription must use the latest one. A stable handler or a purpose-built library hook may simplify this, but never omit a dependency to force mount-only behavior.
 
 ### 6. Synchronizing with External Systems — `useSyncExternalStore`
 
@@ -142,12 +125,12 @@ const value = useSyncExternalStore(store.subscribe, store.getSnapshot);
 
 ## Audit Workflow
 
-1. **Search** — `grep -rn "useEffect" --include="*.tsx" --include="*.ts"` across the repo.
-2. **Classify** — for each hit, identify which category it falls into (derived state, fetch, event, reset, mount sync, external store).
-3. **Refactor** — apply the matching pattern from the playbook above.
-4. **Verify** — run existing tests; confirm no behavior change.
-5. **Report** — summarize each refactored file and the pattern applied.
+1. **Search** — use `rg -n "useEffect" -g "*.tsx" -g "*.ts"` in the requested scope.
+2. **Classify** — distinguish derived state, events, resets, fetching, and external synchronization.
+3. **Refactor** — remove avoidable effects; keep necessary synchronization with correct dependencies and cleanup. Prefer the project's existing data-fetching approach over adding a new library solely for this audit.
+4. **Verify** — run relevant existing checks and test the changed behavior.
+5. **Report** — summarize each refactor and each effect intentionally retained.
 
 ## Design Goal
 
-Banning `useEffect` forces a cleaner component tree: **parents coordinate, children stay simple.** Logic is declarative and predictable instead of time-based and implicit.
+Use Effects for external synchronization, and keep render calculations and event handling in their natural places.

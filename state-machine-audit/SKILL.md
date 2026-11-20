@@ -2,12 +2,11 @@
 
 name: state-machine-audit
 description: Find explicit and implicit state machines in a codebase, document their states, invariants, and transition tables, then identify invalid states or transitions the code can actually reach -- including through retries and concurrency. Use when the user asks to audit state machines, find impossible states, document state transitions, or fix state-related bugs.
-disable-model-invocation: true
 ---
 
 # State Machine Audit
 
-Find every state machine in the application -- both the ones that are explicitly coded as such and the ones hiding behind boolean flags, enum fields, and status columns. Document them, find the bugs, fix them, and keep the document alive.
+Find state machines in the requested scope, including ones represented by boolean flags, enums, or status columns. Document evidence of reachable invalid states and transitions. Fix issues only when the user requested fixes or when a focused fix is part of the authorized task.
 
 ## Phase 1: Discovery
 
@@ -31,7 +30,7 @@ These are harder to find. Look for:
 
 ## Phase 2: Document
 
-For each state machine, create a section in a single `STATE_MACHINES.md` file at the repo root:
+Document meaningful state machines in the response or an existing project document. Create `STATE_MACHINES.md` only when the user wants a persistent inventory or it fits the repository's documentation structure:
 
 ### Template
 
@@ -92,19 +91,13 @@ Every bug must include:
 - A concrete scenario: "Request A reads status=pending. Request B reads status=pending. A transitions to paid. B transitions to paid. No error."
 - The impact: data corruption, user-visible error, silent inconsistency, or harmless duplicate.
 
-## Phase 4: Prioritize and Fix
+## Phase 4: Prioritize and Fix When Requested
 
-1. **Group related bugs into issues** -- e.g., "Order state machine lacks transition guards" is one issue, not five separate ones.
+1. **Group related bugs** -- e.g., one missing transition guard may explain several scenarios.
 2. **Prioritize by impact**: data corruption > user-visible error > silent inconsistency > cosmetic.
-3. **Fix with regression tests** -- each fix must include a test that reproduces the invalid state/transition and confirms it is now rejected.
-4. **Update `STATE_MACHINES.md`** -- after fixing, remove the bug from "Invalid but Reachable" or move it to a "Fixed" section.
+3. **Fix within the authorized scope** and add a regression test when it can reproduce a meaningful invalid transition.
+4. **Update existing documentation** if the project tracks these machines persistently.
 
 ## Maintenance
 
-The state machine document is a living artifact. Update it when:
-
-- A new state or transition is added.
-- A bug is found or fixed.
-- A new state machine is introduced anywhere in the codebase.
-
-Add a note in the project's contributing guide pointing to `STATE_MACHINES.md` so future developers know it exists.
+If the project already maintains state-machine documentation, update the affected section when a state, transition, or invariant changes. Do not create or modify a contributing guide solely for this audit.

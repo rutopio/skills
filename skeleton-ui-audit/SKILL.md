@@ -2,24 +2,23 @@
 
 name: skeleton-ui-audit
 description: Audit and size skeleton/placeholder UIs so loading states show correctly shaped placeholders instead of blank screens or layout shifts. Measures real loaded UIs with Playwright, then sizes skeleton components to match. Use when the user asks to audit skeletons, fix loading states, add placeholder UIs, prevent layout shift during loading, or improve perceived performance.
-disable-model-invocation: true
 ---
 
 # Skeleton UI Audit
 
-Skeleton screens show placeholder shapes that mirror the real content while it loads. Done right, they eliminate blank flashes, reduce perceived load time, and prevent cumulative layout shift (CLS). Done wrong -- or not at all -- the user stares at an empty screen or sees content jump into place.
+Skeleton screens can show the expected content shape during a noticeable wait. Match them to the loading experience and layout needs; other feedback may be more suitable when the content shape is unknown or the wait is brief.
 
-This skill measures the real loaded UI, then ensures every skeleton component matches it in size and structure.
+Measure loading states in the requested scope, then choose a skeleton, reserved space, progress indicator, or immediate content according to the wait and layout behavior.
 
 ## Why Skeletons Matter
 
-- **No blank states** -- a loading screen should never be empty. Skeleton placeholders tell the user "content is coming" and roughly what it will look like.
-- **Zero layout shift** -- if the skeleton is the same dimensions as the real content, nothing jumps when data arrives.
-- **Perceived speed** -- users perceive skeleton screens as faster than spinners or blank pages, even with the same actual load time.
+- **Useful feedback** -- show a loading indicator when the wait is noticeable and the user needs to know what is happening.
+- **Stable layout** -- reserve space for content that would otherwise move surrounding elements.
+- **Appropriate detail** -- use a skeleton when the eventual structure is predictable; a spinner or progress message may fit an unknown or short operation better.
 
 ## Phase 1: Inventory
 
-Identify every component or page that loads asynchronously:
+Identify asynchronous components or pages in the requested scope:
 
 - API-driven content (lists, cards, profiles, feeds)
 - Images and media
@@ -90,10 +89,10 @@ function CardSkeleton() {
 
 ### Sizing Rules
 
-- Match the **outer dimensions** (width, height, padding, margin) of the real component exactly.
+- Match the **layout footprint** closely enough to avoid noticeable movement; exact dimensions may be impossible for variable content.
 - Match the **number and rough size** of inner elements (lines of text, image blocks, action bars).
 - Use the **same responsive breakpoints** so the skeleton reflows identically to the real content.
-- Round dimensions to avoid sub-pixel mismatches that cause 1px CLS.
+- Use the layout system's natural sizing where possible; rounding alone does not guarantee a stable layout.
 - If the real content has variable height (e.g., different text lengths), size the skeleton to the **typical** case.
 
 ## Phase 4: Validate
@@ -105,50 +104,21 @@ Take screenshots of:
 1. The skeleton while loading.
 2. The real content after loading.
 
-Overlay them and confirm the skeleton occupies the same bounding box. Any dimension mismatch is a CLS source.
+Overlay them and check whether the transition moves surrounding content. A dimension difference does not always contribute to CLS.
 
-### Automated CLS Check
+### Automated Layout Check
 
-```typescript
-test("skeleton causes no layout shift", async ({ page }) => {
-  await page.goto("/target-page");
-
-  const cls = await page.evaluate(
-    () =>
-      new Promise<number>((resolve) => {
-        let shift = 0;
-        const observer = new PerformanceObserver((list) => {
-          for (const entry of list.getEntries()) {
-            if (!(entry as any).hadRecentInput) {
-              shift += (entry as any).value;
-            }
-          }
-        });
-        observer.observe({ type: "layout-shift", buffered: true });
-        setTimeout(() => {
-          observer.disconnect();
-          resolve(shift);
-        }, 5000);
-      }),
-  );
-
-  expect(cls).toBeLessThan(0.1);
-});
-```
+If a loading transition has caused a measurable shift, collect layout-shift entries during a controlled slow response. Start observation before the loading state resolves, wait for the real content, and compare the affected element positions. A fixed timeout or a whole-page CLS score alone does not prove that the skeleton transition caused the shift.
 
 ### Checklist
 
-- [ ] Every async component has a skeleton (no blank loading states)
-- [ ] Skeleton dimensions match the loaded UI at every breakpoint
-- [ ] CLS < 0.1 when transitioning from skeleton to real content
+- [ ] Noticeable waits provide appropriate feedback
+- [ ] Layout footprints remain stable at relevant breakpoints
+- [ ] The loading transition does not create an avoidable layout shift
 - [ ] Empty states show a message, not a skeleton
 - [ ] Error states show an error UI, not a frozen skeleton
-- [ ] Skeleton animation (pulse/wave) is present and uses `prefers-reduced-motion` to disable for users who opt out
+- [ ] If a skeleton animates, it respects `prefers-reduced-motion`
 
 ## Deliverables
 
-1. Inventory table: component, current loading state, action needed.
-2. Measured dimensions per component per viewport.
-3. Skeleton components built or updated.
-4. CLS before and after.
-5. Screenshots of skeleton vs loaded state at each breakpoint.
+Report the loading states inspected, changes made, and observed layout behavior. Include dimensions, screenshots, and CLS measurements when they were needed to verify a specific change.

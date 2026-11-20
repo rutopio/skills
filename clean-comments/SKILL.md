@@ -1,30 +1,27 @@
 ---
 
 name: clean-comments
-description: Audit and clean up redundant, outdated, or trivial code comments across a repository. Reads every source file, evaluates each comment against strict quality rules, and removes or rewrites those that add no value. Use when the user asks to clean up comments, review comment quality, remove redundant comments, or optimize code documentation.
-disable-model-invocation: true
+description: Review code comments for accuracy and usefulness, and remove or revise comments that obscure the code. Use when asked to clean up comments or review comment quality in a file, area, or repository.
 ---
 
 # Clean Comments
 
 ## Core Rules
 
-A comment is justified **only** when it meets ALL of the following. Delete or rewrite anything that fails.
+Keep comments that explain non-obvious intent, constraints, or behavior that code alone cannot express. Treat these as review questions, not automatic deletion criteria.
 
-1. **The code alone cannot convey intent** — if the code is already clear, the comment is noise.
-2. **Assume comments will not be maintained** — an outdated, incorrect comment is worse than no comment at all. When in doubt, delete.
-3. **Heavy commenting signals bad code** — if every line needs explanation, rewrite the code first (rename variables, extract functions, add tests). Comments are the last resort.
-4. **Code comments ≠ documentation** — keep comments scoped to the immediate code. Architecture overviews, API guides, and onboarding docs belong in separate documentation files.
-5. **Only comment what is non-obvious** — comments should describe things that aren't obvious from the code.
-6. **Never restate the code** — a comment that mirrors what the code already says is pure duplication.
-7. **Write for the next maintainer** — adopt the perspective of a reader encountering this code for the first time, not the author who wrote it.
+1. Check whether the comment remains accurate and explains why the code exists or a constraint it must preserve.
+2. Remove comments that merely repeat self-explanatory code.
+3. Update comments when behavior changed; do not delete a useful explanation solely because it needs maintenance.
+4. Preserve comments required by tooling, generated code, licensing, or public API contracts.
+5. Refactor unclear code only when the user requested code changes or a small refactor is needed to make the comment cleanup safe.
 
 ## Workflow
 
-1. **Scan** — recursively read all source files in the repo.
-2. **Evaluate** — for every comment, check it against the seven rules above.
-3. **Act** — delete, shorten, or rewrite each failing comment.
-4. **Report** — summarize changes per file.
+1. **Scope** — inspect the files or area the user named; scan the whole repository only for a repository-wide request.
+2. **Evaluate** — check comments against the rules above and the surrounding code.
+3. **Act** — delete, shorten, or rewrite comments only where the evidence is clear.
+4. **Report** — summarize the meaningful changes and any comments that need a maintainer decision.
 
 ## Decision Guide
 
@@ -85,15 +82,15 @@ These explain **why**, not **what** — intent, constraints, workarounds, or non
 # get the discounted price after applying the coupon
 result = calc(p, c)
 
-# GOOD: rename so the comment is unnecessary
+# When code changes are in scope, a clearer name can replace the comment
 discounted_price = apply_coupon(price, coupon)
 ```
 
-If removing a comment makes the code confusing, the first fix should be renaming or restructuring — not keeping the comment.
+If removing a comment makes the code confusing, keep the explanation unless a small, in-scope refactor makes the code clear enough on its own.
 
 ## Scope & Exceptions
 
 - **License headers** — do not touch.
-- **TODO / FIXME / HACK markers** — keep the marker, but trim verbose descriptions.
-- **Public API docstrings / JSDoc** — these are documentation, not code comments; out of scope for this skill.
-- **Commented-out code** — delete it. Version control exists for a reason.
+- **TODO / FIXME / HACK markers** — keep actionable notes; remove stale ones only after checking the issue.
+- **Public API docstrings / JSDoc** — preserve contract documentation unless the user asks to review it.
+- **Commented-out code** — remove only when it is clearly obsolete and not retained for a current migration or debugging task.

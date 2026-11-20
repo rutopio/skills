@@ -2,16 +2,15 @@
 
 name: optimize-hot-paths
 description: Audit and optimize performance hot paths in a codebase. Covers over-fetching from databases, unnecessary URL parsing, regex compiled inside loops, large JSONB column reads, and sequential async calls that should be parallel. Use when the user asks to optimize performance, reduce latency, audit hot paths, fix slow queries, or improve throughput.
-disable-model-invocation: true
 ---
 
 # Optimize Hot Paths
 
-Deep-scan the codebase for common performance anti-patterns on hot paths. A hot path is any code that runs frequently or sits in a latency-critical request chain.
+Inspect measured hot paths for avoidable work. A hot path runs frequently or sits in a latency-critical request chain; profile it before and after changing it.
 
 ## 1. SELECT Only What You Need
 
-Find every place the code loads a full row from the database just to read a couple of fields. Replace with explicit column selection.
+On measured hot paths, check whether full-row reads transfer significant unused data. Select needed columns when it preserves callers and improves the query.
 
 ```sql
 -- BAD: fetches every column including large text/blob fields
@@ -35,39 +34,35 @@ SELECT id, email, display_name FROM users WHERE id = $1;
 
 ## 2. Remove Unnecessary `new URL()` Parsing
 
-Find every `new URL(...)` call and check whether the code actually needs a parsed URL object. If it only needs a string concatenation or a simple check, the parse is wasted work.
+Review repeated URL parsing only when profiling identifies it as significant. Preserve URL semantics when changing the code: pathname, query, hash, origin, and encoded characters are not interchangeable with suffix checks.
 
 ```typescript
-// BAD: parsing just to read the pathname you already have
+// Correct when a route depends on the pathname, regardless of query or hash
 const url = new URL(request.url);
 if (url.pathname === "/health") return ok();
 
-// GOOD: check the string directly
-if (request.url.endsWith("/health")) return ok();
-
-// ACCEPTABLE: genuinely needs parsed components
-const url = new URL(input, base);
+// Reuse an already parsed URL rather than parsing it a second time
 const params = url.searchParams;
 ```
 
 ### What to look for
 
-- `new URL()` where only `.pathname`, `.hostname`, or `.origin` is read and the input is already known to be well-formed.
-- `new URL()` inside loops or request handlers that run on every request.
-- URL construction that could be simple string concatenation.
+- Repeated parsing of the same URL in one request.
+- URL construction from trusted, fixed segments where a simpler expression preserves encoding and separator behavior.
+- Parsing inside a measured loop where it dominates runtime.
 
-## 3. Compile Regexes at Module Level
+## 3. Reuse Constant Regexes When It Helps
 
-Find every regex literal or `new RegExp(...)` constructed inside a function or loop body. Move it to the module level so it compiles once.
+Check measured hot loops for repeated construction of the same pattern. Hoist a constant regex only when it helps and remains safe to share; regexes with `g` or `y` flags carry mutable `lastIndex` state.
 
 ```typescript
-// BAD: recompiles on every call
+// A candidate for hoisting if this function is measured as hot
 function validate(input: string) {
   const pattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
   return pattern.test(input);
 }
 
-// GOOD: compiled once at module load
+// Reuse a stateless constant pattern
 const EMAIL_PATTERN = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
 
 function validate(input: string) {
@@ -77,39 +72,39 @@ function validate(input: string) {
 
 ### What to look for
 
-- Regex literals inside function bodies, especially in loops or frequently called functions.
-- `new RegExp(pattern)` where `pattern` is a constant string (not dynamic).
-- Note: if the pattern genuinely changes at runtime (user-supplied search term), it must stay dynamic -- but cache it if the same pattern is used repeatedly.
+- Repeated `new RegExp(pattern)` calls for a constant pattern on a measured hot path.
+- Regex construction inside a large loop when one instance can be safely reused.
+- Dynamic patterns should remain dynamic; cache them only when repeated inputs and memory use justify it.
 
-## 4. Promote Hot JSONB Keys to Real Columns
+## 4. Review JSONB Access and Indexes
 
-Find hot-path reads of a single key from a large JSONB column and promote that key to a dedicated column.
+Consider a dedicated column for a frequently filtered or indexed JSONB key when query plans and usage justify a schema change. An expression or GIN index may be sufficient without duplicating data.
 
 ```sql
--- BAD: parsing a 50KB jsonb blob on every request to read one key
+-- Inspect the plan if this query is slow or frequently filtered
 SELECT metadata->>'status' FROM orders WHERE id = $1;
 
--- GOOD: promoted to a real column with an index
+-- A dedicated column is one option after measuring the trade-off
 SELECT status FROM orders WHERE id = $1;
 ```
 
 ### What to look for
 
 - `->` or `->>` operators on JSONB columns in queries that run frequently.
-- WHERE clauses filtering on JSONB keys (these cannot use standard B-tree indexes efficiently).
+- WHERE clauses filtering on JSONB keys with poor query plans; check whether an expression or GIN index already serves them.
 - Large JSONB columns (> 1KB average) where only 1-2 keys are read on hot paths.
 
 ### Migration strategy
 
 1. Add the new column (nullable).
 2. Backfill from the JSONB field.
-3. Update write paths to populate both the new column and the JSONB field.
+3. Keep both representations synchronized during the transition, if both are needed.
 4. Switch read paths to the new column.
 5. Remove the JSONB key from write paths (optional, depends on whether other consumers need it).
 
 ### General rule
 
-Avoid large JSONB columns on hot paths. They defeat indexing, waste I/O, and hide schema from the query planner. Use JSONB for genuinely schemaless, infrequently queried, or bulk-read data.
+Measure the query before changing schema. JSONB can be indexed and can be appropriate on hot paths when access patterns and query plans support it.
 
 ## 5. Parallelize Sequential Async Calls
 
@@ -142,5 +137,5 @@ const [user, orders, prefs] = await Promise.all([getUser(id), getOrders(id), get
 1. Identify hot paths -- use APM traces, slow query logs, or flame graphs to find the most frequently executed or highest-latency code paths.
 2. For each hot path, check all 5 patterns above.
 3. Prioritize by impact: frequency x time saved per call.
-4. Fix, measure, confirm improvement.
-5. Report: what changed, latency before/after, and any trade-offs.
+4. Change only paths with a plausible measurable benefit, then re-measure under comparable conditions.
+5. Report the evidence, result, and any trade-offs; do not claim a speedup without measurements.

@@ -2,19 +2,18 @@
 
 name: ship-checklist
 description: Pre-launch checklist for shipping a website. Covers layout bugs, mobile optimization, SEO, accessibility, broken links, favicons, meta tags, Open Graph, error handling, analytics, and legal pages. Use before deploying a site to production, going live, making a site public, or whenever the user asks for a launch checklist or pre-ship review.
-disable-model-invocation: true
 ---
 
 # Ship Checklist
 
-Run through every item before a website goes live. Check each one off; do not ship with unchecked items unless the user explicitly accepts the risk.
+Use this as a risk-based review for the pages and features being launched. Mark each relevant check as passed, failed, not applicable, or not verified, and explain launch blockers. A checklist result does not itself authorize deployment.
 
 ## Layout and Responsiveness
 
 - [ ] No horizontal scrolling on any viewport (check 320px, 375px, 768px, 1024px, 1440px)
-- [ ] Every page is mobile-optimized -- content reflows, nothing overflows, tap targets are at least 44x44px
+- [ ] Relevant pages work at supported mobile sizes; interactive targets are usable
 - [ ] No mobile overflow -- no elements wider than the viewport causing layout shift
-- [ ] Mobile menu exists and works (hamburger or equivalent; opens, closes, navigates correctly)
+- [ ] Mobile navigation works, if the site has navigation
 - [ ] Logo is clickable and links to the homepage
 - [ ] Phone numbers are clickable (`tel:` links)
 - [ ] Email addresses are clickable (`mailto:` links)
@@ -23,8 +22,8 @@ Run through every item before a website goes live. Check each one off; do not sh
 
 - [ ] No placeholder text remaining (Lorem ipsum, "TODO", "TBD", sample data)
 - [ ] Copyright year is current or dynamically generated
-- [ ] Page titles are unique, descriptive, and under 60 characters per page
-- [ ] CTA (call to action) is visible above the fold on key landing pages
+- [ ] Public page titles are distinct and descriptive
+- [ ] Key landing pages make their next action clear, if they have one
 
 ## Navigation
 
@@ -35,21 +34,20 @@ Run through every item before a website goes live. Check each one off; do not sh
 
 ## SEO and Social
 
-- [ ] Meta title set per page (unique, under 60 characters)
-- [ ] Meta description set per page (unique, under 160 characters)
-- [ ] Open Graph image set (`og:image` -- at least 1200x630px)
-- [ ] `og:title`, `og:description`, `og:url`, `og:type` present
-- [ ] Favicon set -- at minimum: `favicon.ico`, `apple-touch-icon.png` (180x180), `favicon-32x32.png`
-- [ ] `robots.txt` exists and is correctly configured (not blocking pages that should be indexed)
-- [ ] `sitemap.xml` exists and lists all public pages
+- [ ] Public pages have distinct, useful titles and descriptions
+- [ ] Pages intended for social sharing have an appropriate Open Graph image
+- [ ] Social metadata is present on pages intended for sharing
+- [ ] Favicons and app icons needed by supported platforms are present
+- [ ] Crawling and indexing settings match whether the site should be public, private, or staging
+- [ ] A sitemap exists when it helps search engines discover public pages
 - [ ] Canonical URLs set where needed to avoid duplicate content
 
 ## Accessibility
 
 - [ ] Alt text on every image (meaningful alt for content images; empty `alt=""` for decorative)
-- [ ] Heading hierarchy is correct (one `h1` per page, no skipped levels)
+- [ ] Headings describe the page structure and follow a logical order
 - [ ] Color contrast passes WCAG AA (4.5:1 for text, 3:1 for large text)
-- [ ] Keyboard navigation works -- every interactive element is reachable via Tab and activatable via Enter/Space
+- [ ] Keyboard navigation, focus order, and activation work for interactive controls
 
 ## Error Handling and Feedback
 
@@ -64,23 +62,18 @@ Run through every item before a website goes live. Check each one off; do not sh
 - [ ] Images are compressed (WebP or AVIF preferred; fallback to optimized JPEG/PNG)
 - [ ] No images served larger than their display size
 - [ ] CSS and JS are minified in production
-- [ ] No render-blocking resources that can be deferred
+- [ ] Unnecessary render-blocking resources are deferred
 
 ## Legal and Analytics
 
-- [ ] Privacy policy page exists and is linked from the footer
-- [ ] Cookie consent banner if required by jurisdiction (GDPR, CCPA)
-- [ ] Analytics installed and collecting data (Google Analytics, Plausible, etc.)
-- [ ] Analytics verified -- visit the site and confirm events appear in the dashboard
+- [ ] Privacy and consent requirements have been assessed for the data the site actually collects
+- [ ] Required legal pages and notices are present and reachable
+- [ ] Analytics is working if analytics is part of this launch
 
 ## Audit Workflow
 
-1. Open every page on a phone-sized viewport (375px) and a desktop viewport (1440px).
-2. Click every link, button, and navigation item.
-3. Submit every form with valid and invalid data.
-4. Run a broken-link checker (e.g., `linkinator`, `broken-link-checker`, or Lighthouse).
-5. Run Lighthouse for performance, accessibility, SEO, and best practices.
-6. Validate `robots.txt` and `sitemap.xml` with Google Search Console or a validator.
-7. Preview Open Graph tags with a social card debugger (Facebook Sharing Debugger, Twitter Card Validator).
-8. Check the 404 page by navigating to a non-existent URL.
-9. Verify analytics by checking for real-time data after a test visit.
+1. Identify the pages, supported viewports, and features in the launch scope.
+2. Exercise relevant links, controls, forms, and error paths.
+3. Use available automated checks for broken links, performance, accessibility, and metadata; inspect representative pages manually.
+4. Verify indexing, social previews, and analytics only where those are launch requirements.
+5. Report blockers and checks that could not be verified.
