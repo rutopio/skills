@@ -1,7 +1,7 @@
 ---
 
 name: clean-comments
-description: Review code comments for accuracy and usefulness, and remove or revise comments that obscure the code. Use when asked to clean up comments or review comment quality in a file, area, or repository.
+description: Review code comments for accuracy and usefulness, and remove or revise comments that obscure the code. Use when asked to clean up comments, review comment quality, or audit comments in a file, area, or repository.
 ---
 
 # Clean Comments
@@ -16,16 +16,38 @@ Keep comments that explain non-obvious intent, constraints, or behavior that cod
 4. Preserve comments required by tooling, generated code, licensing, or public API contracts.
 5. Refactor unclear code only when the user requested code changes or a small refactor is needed to make the comment cleanup safe.
 
+## Comment Categories
+
+Classify every comment into exactly one category before taking action.
+
+| Category | Definition | Action |
+| --- | --- | --- |
+| **Tautology** | Restates what is already visible from the code — adds no new information. | Delete the comment. |
+| **Excuse** | Justifies or apologises for a hacky, incomplete, or known-bad implementation, allowing it to persist unchallenged through the codebase. | Delete the comment **and** file an issue describing the hack and what a proper fix looks like. |
+| **Stale** | References code, behaviour, or implementation details that no longer exist or are no longer relevant. | Delete the comment. |
+| **Decision Record** | Documents an important, non-obvious decision — intent, constraints, workarounds, or domain knowledge the code cannot express on its own. | Keep it in place, or move it into a project ADR (`docs/decisions/`) when the rationale is substantial enough to warrant a standalone record. |
+
+When in doubt between Excuse and Decision Record, ask: *does the comment explain a deliberate trade-off that should remain, or does it paper over something that should be fixed?* If the latter, treat it as an Excuse.
+
 ## Workflow
 
 1. **Scope** — inspect the files or area the user named; scan the whole repository only for a repository-wide request.
-2. **Evaluate** — check comments against the rules above and the surrounding code.
-3. **Act** — delete, shorten, or rewrite comments only where the evidence is clear.
-4. **Report** — summarize the meaningful changes and any comments that need a maintainer decision.
+2. **Categorise** — label every comment as Tautology, Excuse, Stale, or Decision Record.
+3. **Act** — apply the action for each category (see table above). Delete, shorten, rewrite, move to ADR, or file an issue as appropriate.
+4. **Report** — summarise the changes made: comments deleted, issues filed, ADRs created, and any comments that need a maintainer decision.
+5. **Harden** *(optional, when user requests full cleanup)* — perform the follow-up tasks below to prevent comment rot from returning.
+
+## Follow-Up Tasks
+
+When the user requests a thorough or repository-wide cleanup, complete these after the main pass:
+
+1. **Lint rule** — add or configure a lint rule that bans new inline comments in the targeted scope (e.g. `no-inline-comments` in ESLint, a custom rule, or a `.cursor/rules/` entry). Use a ratchet approach: set the rule to warn (not error) initially so existing comments outside this PR are not blocked, then tighten as the count drops to zero.
+2. **Estimate line savings** — count the comment lines identified for deletion and report the total, broken down by category, so the user can gauge the impact before merging.
+3. **`/delete-comment` skill** — if the repository does not already have one, create a lightweight skill or script that can be re-invoked to repeat this audit on new code or unconverted sections.
 
 ## Decision Guide
 
-### Delete These
+### Tautology — Delete
 
 ```python
 # set x to 10
@@ -53,7 +75,24 @@ def __init__(self):
 
 All of the above merely restate what the code already says.
 
-### Keep These
+### Excuse — Delete + File Issue
+
+```python
+# HACK: we stringify the whole object because the API doesn't accept nested params
+payload = json.dumps(obj)
+requests.post(url, data={"blob": payload})
+
+# TODO: this is really slow but works for now
+for row in fetch_all_rows():
+    process(row)
+
+# Sorry, copy-pasted from StackOverflow — not sure why this works
+result = struct.unpack('!I', socket.inet_aton(ip))[0]
+```
+
+These allow bad implementations to persist. Delete the comment, then file an issue that names the hack, explains why it is problematic, and sketches the proper fix.
+
+### Decision Record — Keep or Move to ADR
 
 ```python
 # XOR swap — no extra memory available on this embedded target
@@ -61,9 +100,6 @@ a ^= b; b ^= a; a ^= b
 
 # Intentionally lock-free: this is a hot path; use atomic to avoid mutex contention
 counter.fetch_add(1, Ordering::Relaxed)
-
-# HACK: upstream API silently truncates payloads > 4 MB, so we chunk manually
-chunks = split_payload(data, max_size=4_000_000)
 
 # OAuth tokens from Provider X expire 30s before the stated expiry (measured empirically)
 refresh_buffer = timedelta(seconds=30)
@@ -73,7 +109,7 @@ app.use(middlewareA)
 app.use(middlewareB)
 ```
 
-These explain **why**, not **what** — intent, constraints, workarounds, or non-obvious domain knowledge the code cannot express on its own.
+These explain **why**, not **what** — intent, constraints, workarounds, or non-obvious domain knowledge the code cannot express on its own. If the rationale is complex, move it to `docs/decisions/NNNN-<slug>.md` and leave a one-line pointer in the code.
 
 ### Borderline — Prefer Refactoring Over Commenting
 
@@ -91,6 +127,14 @@ If removing a comment makes the code confusing, keep the explanation unless a sm
 ## Scope & Exceptions
 
 - **License headers** — do not touch.
-- **TODO / FIXME / HACK markers** — keep actionable notes; remove stale ones only after checking the issue.
+- **TODO / FIXME / HACK markers** — keep actionable notes; remove stale ones only after checking the issue. If a HACK marker is an Excuse, follow the Excuse action (delete + file issue).
 - **Public API docstrings / JSDoc** — preserve contract documentation unless the user asks to review it.
 - **Commented-out code** — remove only when it is clearly obsolete and not retained for a current migration or debugging task.
+
+## Ratchet Strategy
+
+Not every comment will be resolved in a single PR. Use a ratchet:
+
+1. Record the current comment count at the start of the cleanup.
+2. Enforce that each subsequent PR does not increase the count beyond the recorded baseline.
+3. Decrease the baseline as comments are removed over time until zero (or only Decision Records remain).
