@@ -12,6 +12,7 @@ A collection of reusable Skills -- markdown-driven instructions that teach the A
 | [optimize-hot-paths](optimize-hot-paths/SKILL.md)       | Measure hot paths and address costly queries, parsing, regex use, or sequential async work                               |
 | [optimize-web-fonts](optimize-web-fonts/SKILL.md)       | Measure web font loading and preserve intended rendering while reducing cost                                             |
 | [plain-english-style](plain-english-style/SKILL.md)     | Write in plain English: active voice, front-loaded content, sentence case, accessible formatting                         |
+| [responsive-qa](responsive-qa/SKILL.md)                 | Browser QA pass: test at multiple widths, touch emulation, and throttled 3G; fix issues with before/after screenshots    |
 | [ship-checklist](ship-checklist/SKILL.md)               | Pre-launch checklist: layout, mobile, SEO, accessibility, error handling, performance, legal                             |
 | [skeleton-ui-audit](skeleton-ui-audit/SKILL.md)         | Choose and verify loading feedback and stable layouts                                                                    |
 | [state-machine-audit](state-machine-audit/SKILL.md)     | Audit explicit and implicit state transitions; fix issues when requested                                                 |
