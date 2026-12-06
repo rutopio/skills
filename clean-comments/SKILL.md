@@ -20,14 +20,14 @@ Keep comments that explain non-obvious intent, constraints, or behavior that cod
 
 Classify every comment into exactly one category before taking action.
 
-| Category | Definition | Action |
-| --- | --- | --- |
-| **Tautology** | Restates what is already visible from the code — adds no new information. | Delete the comment. |
-| **Excuse** | Justifies or apologises for a hacky, incomplete, or known-bad implementation, allowing it to persist unchallenged through the codebase. | Delete the comment **and** file an issue describing the hack and what a proper fix looks like. |
-| **Stale** | References code, behaviour, or implementation details that no longer exist or are no longer relevant. | Delete the comment. |
+| Category            | Definition                                                                                                                               | Action                                                                                                                                       |
+| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Tautology**       | Restates what is already visible from the code — adds no new information.                                                                | Delete the comment.                                                                                                                          |
+| **Excuse**          | Justifies or apologises for a hacky, incomplete, or known-bad implementation, allowing it to persist unchallenged through the codebase.  | Delete the comment **and** file an issue describing the hack and what a proper fix looks like.                                               |
+| **Stale**           | References code, behaviour, or implementation details that no longer exist or are no longer relevant.                                    | Delete the comment.                                                                                                                          |
 | **Decision Record** | Documents an important, non-obvious decision — intent, constraints, workarounds, or domain knowledge the code cannot express on its own. | Keep it in place, or move it into a project ADR (`docs/decisions/`) when the rationale is substantial enough to warrant a standalone record. |
 
-When in doubt between Excuse and Decision Record, ask: *does the comment explain a deliberate trade-off that should remain, or does it paper over something that should be fixed?* If the latter, treat it as an Excuse.
+When in doubt between Excuse and Decision Record, ask: _does the comment explain a deliberate trade-off that should remain, or does it paper over something that should be fixed?_ If the latter, treat it as an Excuse.
 
 ## Workflow
 
@@ -35,7 +35,7 @@ When in doubt between Excuse and Decision Record, ask: *does the comment explain
 2. **Categorise** — label every comment as Tautology, Excuse, Stale, or Decision Record.
 3. **Act** — apply the action for each category (see table above). Delete, shorten, rewrite, move to ADR, or file an issue as appropriate.
 4. **Report** — summarise the changes made: comments deleted, issues filed, ADRs created, and any comments that need a maintainer decision.
-5. **Harden** *(optional, when user requests full cleanup)* — perform the follow-up tasks below to prevent comment rot from returning.
+5. **Harden** _(optional, when user requests full cleanup)_ — perform the follow-up tasks below to prevent comment rot from returning.
 
 ## Follow-Up Tasks
 
