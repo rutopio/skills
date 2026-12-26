@@ -32,15 +32,7 @@ Audit all unstructured agent-facing text in this repo (AGENTS.md, skills, cursor
 
 2. Prune and enforce: move enforceable rules into CI/lints/tests first, delete the dead prose, and shrink root instructions to only what automated checks cannot catch.
 
-3. Run a blinded ablation eval before keeping any remaining instructions/skills:
-   - Pick 1 to 2 representative real tasks from this repo with an objective rubric and stress tests.
-   - Pre-register a prune rule before running (for example: drop the larger text set unless its median beats the smaller set by at least 2 points).
-   - Run 3 fresh isolated replicates per condition on clean commits that differ ONLY in the text under test:
-     - A: full current instructions/skills
-     - B: domain-only instructions
-     - C: minimal root instructions only (0 skills/extra docs)
-   - Audit transcripts for leaks (verify which files were actually opened vs just sitting in the system prompt).
-   - Grade blinded diffs + built artifacts only (strip branch names, SHAs, and notes) using a separate judge model + automated probe tests.
+3. Run a blinded ablation eval before keeping any remaining instructions/skills. Follow [reference-ablation.md](reference-ablation.md): pre-register the prune rule, run 3 fresh isolated replicates each of the full, domain-only, and minimal instruction sets, audit transcripts for leaks, and grade blinded output with a separate judge model and automated probes.
 
 4. Report the scorecard, which docs/skills were never opened, where extra text hurt or helped, and delete everything that fails the pre-registered prune rule. Turn any recurring failure modes into tests or lints, not new prose.
 
@@ -53,7 +45,6 @@ Audit all unstructured agent-facing text in this repo (AGENTS.md, skills, cursor
 | Inventory | Run inventory script; classify **claims**, not whole files                     |
 | Enforce   | Types → tests → linters → CI; delete prose only after checks exist             |
 | Keep      | Move long templates/examples to `reference*.md` or `scripts/` (one level deep) |
-| Ablation  | Follow [reference-ablation.md](reference-ablation.md)                          |
 
 ## Report template
 

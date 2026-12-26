@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Inventory agent-facing markdown under the current working directory (repo root).
+ * Inventory agent-facing markdown (.md) and Cursor rules (.mdc) under the current working directory (repo root).
  * Usage: node instruction-context-audit/scripts/inventory-agent-text.mjs [root]
  */
 
@@ -33,7 +33,7 @@ function walk(dir, relBase, out) {
       walk(abs, rel, out);
       continue;
     }
-    if (!ent.name.endsWith(".md") && ent.name !== "AGENTS.md") continue;
+    if (!/\.mdc?$/.test(ent.name)) continue;
     const stat = fs.statSync(abs);
     const content = fs.readFileSync(abs, "utf8");
     out.push({

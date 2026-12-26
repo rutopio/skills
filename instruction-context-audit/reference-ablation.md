@@ -21,12 +21,12 @@ Fix before any replicate runs; do not change after seeing scores:
 | B   | Domain-only (e.g. one skill body, no root AGENTS) |
 | C   | Minimal root only (0 extra skills/docs)           |
 
-Branches or worktrees must differ **only** in the text under test; same parent commit, deps, and probes otherwise.
+Run each condition from a clean commit. Branches or worktrees must differ **only** in the text under test; same parent commit, deps, and probes otherwise.
 
 ## Replicates
 
-- 1–2 representative real tasks with objective rubric + automated probes.
-- 3 isolated replicates per condition per task.
+- 1–2 representative real tasks from the repo under audit, with an objective rubric, stress tests, and automated probes.
+- 3 fresh, isolated replicates per condition per task.
 - No shared chat history between replicates.
 
 ## Leak audit
@@ -35,7 +35,7 @@ Per transcript: which paths were **read via tools** vs only present in the syste
 
 ## Blinded grading
 
-Strip branch names, SHAs, and run notes. Grade with a separate judge model + the same CI probes for every condition.
+Grade only the diffs and built artifacts, with branch names, SHAs, and run notes stripped. Use a separate judge model + the same CI probes for every condition.
 
 ## Scorecard
 
