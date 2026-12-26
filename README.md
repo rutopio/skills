@@ -14,7 +14,7 @@ A collection of reusable Skills -- markdown-driven instructions that teach the A
 | [legal-risk-audit](legal-risk-audit/SKILL.md)                   | Audit launch legal risk: privacy, consent, tracking, email, subscriptions, uploads, licensing, and claims                |
 | [minimal-ui](minimal-ui/SKILL.md)                               | Build and review minimal product UI: less text and noise, clear layout, predictable behavior, consistent components      |
 | [native-feel-desktop](native-feel-desktop/SKILL.md)             | Make Electron, Tauri, and WebView desktop apps behave like native macOS and Windows apps                                 |
-| [no-use-effect](no-use-effect/SKILL.md)                         | Remove avoidable React Effects while preserving external synchronization                                                 |
+| [no-use-effect](no-use-effect/SKILL.md)                         | Remove avoidable React Effects, keep external synchronization, and optionally ban direct useEffect calls                 |
 | [optical-icon-alignment](optical-icon-alignment/SKILL.md)       | Balance icon visual weight with blur tests, per-icon compensation, and stroke matching                                   |
 | [optimize-hot-paths](optimize-hot-paths/SKILL.md)               | Measure hot paths and address costly queries, parsing, regex use, or sequential async work                               |
 | [optimize-web-fonts](optimize-web-fonts/SKILL.md)               | Measure web font loading and preserve intended rendering while reducing cost                                             |

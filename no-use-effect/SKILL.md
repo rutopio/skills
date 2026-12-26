@@ -1,7 +1,7 @@
 ---
 
 name: no-use-effect
-description: Audit React effects and remove those used for derived state, user events, or avoidable state resets. Keep effects that synchronize with external systems. Use when asked to review or refactor useEffect usage.
+description: Audit React effects and remove those used for derived state, user events, or avoidable state resets. Keep effects that synchronize with external systems. Can also enforce a strict ban on direct useEffect calls with lint and a useMountEffect wrapper. Use when asked to review, refactor, reduce, or ban useEffect usage.
 ---
 
 # Review React Effects
@@ -19,6 +19,18 @@ Effects used for derived state or events often cause:
 ## The Rule
 
 Use an Effect when a component must synchronize with an external system, such as a browser API, third-party widget, or subscription. Include every reactive value it reads in the dependency list and clean up the previous synchronization. Do not hide dependencies behind a mount-only wrapper.
+
+If the user or the project wants direct `useEffect` calls banned, follow [Strict Ban](#strict-ban-opt-in) as well.
+
+## Smell Tests
+
+| Sign                                                                | Use instead                        |
+| ------------------------------------------------------------------- | ---------------------------------- |
+| An effect only sets state computed from props or other state        | Compute it during render (1)       |
+| An effect fetches, then sets state, or rebuilds caching and retries | The existing data layer (2)        |
+| State is a flag: set it, an effect acts, then the flag resets       | The event handler (3)              |
+| An effect only resets local state when an ID changes                | A `key` (4)                        |
+| An effect starts with a guard such as `if (!ready) return`          | Mount the component when ready (7) |
 
 ## Refactoring Playbook
 
@@ -122,6 +134,45 @@ useEffect(() => {
 // GOOD: Built-in React primitive
 const value = useSyncExternalStore(store.subscribe, store.getSnapshot);
 ```
+
+### 7. Preconditions — Mount When Ready
+
+```tsx
+// BAD: Guard inside the effect
+function VideoPlayer({ isLoading }) {
+  useEffect(() => {
+    if (!isLoading) playVideo();
+  }, [isLoading]);
+}
+
+// GOOD: The parent decides when the child exists
+function VideoSection({ isLoading }) {
+  return isLoading ? <LoadingScreen /> : <VideoPlayer />;
+}
+```
+
+The parent owns the lifecycle, and the child can assume its preconditions are met. If a surrounding shell must stay on screen, keep it mounted and mount only the inner part conditionally. Do not use this when remounting would lose state the user needs.
+
+## Strict Ban (Opt-In)
+
+Some teams ban direct `useEffect` calls so that every effect is deliberate, which helps when agents write much of the code. Factory describes this approach in "Why we banned React's useEffect". Apply it only when the user asks or the project already does.
+
+1. Add one wrapper for setup on mount and cleanup on unmount:
+
+   ```tsx
+   export function useMountEffect(effect: () => void | (() => void)) {
+     // eslint-disable-next-line no-restricted-syntax, react-hooks/exhaustive-deps
+     useEffect(effect, []);
+   }
+   ```
+
+2. Use it only for external systems, such as focus, third-party widgets, or browser subscriptions, and always return cleanup when something was set up.
+3. Handle changing values openly. The wrapper turns off dependency checks, so a prop or state value it reads stays at its first value. If a change should start fresh, put that value in the component's `key`. If the connection must stay open while values change, use `useSyncExternalStore`, a library hook, or a small reviewed custom hook with full dependencies.
+4. Enforce the ban with lint. Cover `useEffect`, `React.useEffect`, and renamed imports, and decide whether `useLayoutEffect` is included. Allow only the wrapper and reviewed hooks.
+5. For existing code, record current violations as a baseline, block new ones, and fix the rest in small groups.
+6. Add one line to the project's agent instructions that names the rule and the wrapper. Let lint carry the details.
+
+In development, Strict Mode runs mount effects twice. If that breaks something, fix the cleanup instead of adding a "has run" flag.
 
 ## Audit Workflow
 
