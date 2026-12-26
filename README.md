@@ -11,6 +11,7 @@ A collection of reusable Skills -- markdown-driven instructions that teach the A
 | [dictation-to-article](dictation-to-article/SKILL.md)           | Develop dictated or half-formed ideas into a finished article that keeps the author's voice                              |
 | [durable-object-alarms](durable-object-alarms/SKILL.md)         | Keep Durable Object alarm chains bounded: stop conditions, renewal limits, tests, and commit notes                       |
 | [english-grammar-rules](english-grammar-rules/SKILL.md)         | Punctuation and notation rules: Oxford comma, semicolons, dashes, hyphens, smart quotes, contractions, numbers, and more |
+| [fluid-interfaces](fluid-interfaces/SKILL.md)                   | Interruptible, smooth web motion and gestures, plus iOS Safari and WeChat WebView fixes                                  |
 | [imperfect-chinese-typing](imperfect-chinese-typing/SKILL.md)   | Rewrite Chinese text to read like a quick, unproofread message with sparse, believable typos                             |
 | [layout-shift-audit](layout-shift-audit/SKILL.md)               | Find and fix layout shifts on load and after interaction, with before/after videos                                       |
 | [legal-risk-audit](legal-risk-audit/SKILL.md)                   | Audit launch legal risk: privacy, consent, tracking, email, subscriptions, uploads, licensing, and claims                |

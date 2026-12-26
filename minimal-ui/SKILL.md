@@ -53,7 +53,7 @@ These rules are deliberately strict. Where `typography-rules` or `skeleton-ui-au
 - Make the full row clickable, with a cue that is visible before hover.
 - Respond to every user action immediately, even when the result takes longer.
 - Show a summary first, and cap long lists with "Show more". Reveal secondary features when they are needed, not all at once.
-- Give motion spatial continuity: an element enters from where it was triggered and leaves toward where it goes. Respect `prefers-reduced-motion`.
+- Give motion spatial continuity: an element enters from where it was triggered and leaves toward where it goes. Respect `prefers-reduced-motion`. For motion details, use `fluid-interfaces`.
 - Keep everyday actions restrained. Save ceremony for rare, meaningful moments, such as finishing setup or reaching a milestone.
 - Use one skeleton that matches the final layout. Never chain skeletons or flash an empty state while loading.
 - Use one filled primary button per view.
