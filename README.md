@@ -11,7 +11,7 @@ A collection of reusable Skills -- markdown-driven instructions that teach the A
 | [english-grammar-rules](english-grammar-rules/SKILL.md)         | Punctuation and notation rules: Oxford comma, semicolons, dashes, hyphens, smart quotes, contractions, numbers, and more |
 | [imperfect-chinese-typing](imperfect-chinese-typing/SKILL.md)   | Rewrite Chinese text to read like a quick, unproofread message with sparse, believable typos                             |
 | [layout-shift-audit](layout-shift-audit/SKILL.md)               | Find and fix layout shifts on load and after interaction, with before/after videos                                       |
-| [legal-risk-audit](legal-risk-audit/SKILL.md)                   | Audit code for six launch risks: child sign-ups, remote fonts, session replay, email, renewals, and uploads              |
+| [legal-risk-audit](legal-risk-audit/SKILL.md)                   | Audit launch legal risk: privacy, consent, tracking, email, subscriptions, uploads, licensing, and claims                |
 | [minimal-ui](minimal-ui/SKILL.md)                               | Build and review minimal product UI: less text and noise, clear layout, predictable behavior, consistent components      |
 | [no-use-effect](no-use-effect/SKILL.md)                         | Remove avoidable React Effects while preserving external synchronization                                                 |
 | [optical-icon-alignment](optical-icon-alignment/SKILL.md)       | Balance icon visual weight with blur tests, per-icon compensation, and stroke matching                                   |

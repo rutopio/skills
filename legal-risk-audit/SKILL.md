@@ -1,14 +1,14 @@
 ---
 
 name: legal-risk-audit
-description: Audit a codebase before launch for six common legal risks, covering children's sign-ups (COPPA), remotely loaded Google Fonts (GDPR), session replay without consent (CIPA), marketing email (CAN-SPAM), subscription renewal terms (California auto-renewal law), and user uploads without a DMCA agent. Use when asked to check legal, privacy, or compliance risk in a website or app, or before launching one with sign-ups, tracking, email, subscriptions, or uploads.
+description: Audit a website or app before launch for legal, privacy, and compliance risk. Covers children's sign-ups (COPPA), remote Google Fonts and data rights (GDPR, CCPA), session replay (CIPA), marketing email (CAN-SPAM), subscription renewal and cancellation, DMCA, policies, consent, licensing, trademarks, reviews and claims, and AI disclosure. Use when asked about legal risk, privacy policy or terms, cookie consent, licenses, or avoiding lawsuits at launch.
 ---
 
 # Legal Risk Audit
 
-For each risk below, find where it occurs in the code, decide whether it applies, and explain how to fix it. Report only; change code when the user asks.
+Review the six high-risk patterns in depth, then the general checklist. For each item, decide whether it applies, find where it occurs in the code, and explain how to fix it. If the user names specific risks, cover only those. Report only; change code when the user asks.
 
-This is an engineering review, not legal advice. Laws, penalties, and court rulings change, so check current official sources before stating an obligation or amount. The summaries below were last checked in December 2026.
+This is an engineering review, not legal advice. Laws, penalties, and court rulings change, so check current official sources before stating an obligation or amount. The six high-risk patterns were last checked in December 2026. The general checklist is a prompt for review, not a statement of current law.
 
 ## Establish Scope
 
@@ -16,7 +16,7 @@ Find out what the product does, who it is for, and where its users are. Read the
 
 Some evidence is outside the repository: dashboard settings, tag managers, email platforms, and registrations. Mark these as "not verifiable from code" and say what to check.
 
-## The Six Risks
+## Six High-Risk Patterns
 
 ### 1. Children's Sign-Ups (COPPA)
 
@@ -54,6 +54,43 @@ Some evidence is outside the repository: dashboard settings, tag managers, email
 - **Look for**: upload endpoints, storage buckets, avatars, comments, and public user pages. Then look for a published copyright contact, a takedown process, and a repeat infringer policy.
 - **Fix**: register an agent with the US Copyright Office ($6, renewed at least every three years) and publish the same contact details on the site. Remove reported content promptly, and adopt, publish, and enforce a repeat infringer policy. The user must complete the registration.
 
+## General Checklist
+
+### Privacy and Data
+
+- **Privacy policy**: it exists, is easy to find, and matches what the code collects, stores, and sends to third parties. Compare it with forms, database schemas, SDKs, and network requests. A copied template that does not match is a finding.
+- **Consent**: where consent is the legal basis, it is obtained before collection, and refusing is as easy as accepting.
+- **Cookies and tracking**: if consent is needed, non-essential scripts stay blocked until the user agrees. A banner that only informs while trackers already run is a finding.
+- **GDPR**, for EU users: each use of data has a legal basis, users can access, export, and delete their data, and processors have agreements in place.
+- **CCPA**, for California users: check whether the business meets the law's thresholds. If it does, check notices, deletion requests, and opt-out of sale or sharing.
+- **Data minimization**: every collected field has a current use. List fields that are stored but never read.
+- **Encryption**: data is encrypted in transit and at rest, passwords are hashed, and secrets and personal data stay out of logs and client code.
+- **Account deletion**: users can delete their account in the product, and deletion reaches related records, files, and third-party services. App stores may require this too.
+
+### Terms, Payments, and Cancellation
+
+- **Terms of service**: they exist, match the product, and are accepted in a way that can be shown later.
+- **Refunds and cancellation**: the rules are clear before purchase and match what the code and support process do.
+- **Easy cancellation**: canceling takes no more effort than signing up. See risk 5 for renewal terms.
+
+### Intellectual Property
+
+- **Name**: the app name does not conflict with a registered trademark. Use `product-name-check` for a first screen.
+- **Design and copy**: nothing is copied from a competitor. Ask about sources when text, assets, or class names point to another product.
+- **Fonts, images, and icons**: each one has a license that covers this use, including web, app, or commercial use. List any without a known source.
+- **Open source**: run a license scan on the dependencies. Check attribution, copyleft terms such as GPL and AGPL, and packages with no license.
+
+### Marketing and Claims
+
+- **Reviews and testimonials**: they are real, and paid or connected endorsements are disclosed. Look for hard-coded quotes, ratings, user counts, and customer logos.
+- **Claims**: each factual claim has evidence, especially about health, money, security, and performance.
+- **AI-generated content**: it is disclosed where law or platform rules require it, or where users could be misled.
+
+### Business Decisions for the User
+
+- **Company structure**: consider an LLC or local equivalent. It can separate personal and business liability but does not cover everything, including the owner's own wrongdoing.
+- **Legal review**: consult a lawyer before scaling, and earlier if the product handles children's, health, or financial data.
+
 ## Judge Each Finding
 
 - Give evidence: file and line, URL, or network request. If nothing was found, say where you looked.
@@ -62,7 +99,7 @@ Some evidence is outside the repository: dashboard settings, tag managers, email
 
 ## Report
 
-Start with what should block the launch, then cover all six risks:
+Start with what should block the launch. Then cover all six high-risk patterns, and every checklist item that is at risk or not verifiable:
 
 | Risk | Status | Where | Why it matters here | Fix |
 | ---- | ------ | ----- | ------------------- | --- |
@@ -71,6 +108,7 @@ Use one status for each: at risk, no issue found, not applicable, or not verifia
 
 Then list:
 
+- Checklist items with no issue found or not applicable, in one line each
 - Actions the user must take outside the code
 - Questions for a lawyer, especially about children's data or many affected users
 - Official sources checked, with dates
