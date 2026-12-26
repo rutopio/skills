@@ -1,7 +1,7 @@
 ---
 
 name: clean-comments
-description: Review code comments for accuracy and usefulness, and remove or revise comments that obscure the code. Use when asked to clean up comments, review comment quality, or audit comments in a file, area, or repository.
+description: Review code comments for accuracy and usefulness, and remove or revise comments that obscure the code. Use when asked to clean up, delete, categorise, or ban comments, review comment quality, or audit comments in a file, area, or repository.
 ---
 
 # Clean Comments
@@ -27,6 +27,8 @@ Classify every comment into exactly one category before taking action.
 | **Stale**           | References code, behaviour, or implementation details that no longer exist or are no longer relevant.                                    | Delete the comment.                                                                                                                          |
 | **Decision Record** | Documents an important, non-obvious decision — intent, constraints, workarounds, or domain knowledge the code cannot express on its own. | Keep it in place, or move it into a project ADR (`docs/decisions/`) when the rationale is substantial enough to warrant a standalone record. |
 
+When the user asks to ban or remove all comments, move every Decision Record into an ADR instead of keeping it in place.
+
 When in doubt between Excuse and Decision Record, ask: _does the comment explain a deliberate trade-off that should remain, or does it paper over something that should be fixed?_ If the latter, treat it as an Excuse.
 
 ## Workflow
@@ -41,8 +43,8 @@ When in doubt between Excuse and Decision Record, ask: _does the comment explain
 
 When the user requests a thorough or repository-wide cleanup, complete these after the main pass:
 
-1. **Lint rule** — add or configure a lint rule that bans new inline comments in the targeted scope (e.g. `no-inline-comments` in ESLint, a custom rule, or a `.cursor/rules/` entry). Use a ratchet approach: set the rule to warn (not error) initially so existing comments outside this PR are not blocked, then tighten as the count drops to zero.
-2. **Estimate line savings** — count the comment lines identified for deletion and report the total, broken down by category, so the user can gauge the impact before merging.
+1. **Lint rule** — ban comments in the targeted scope, with exceptions for license headers, tool directives, and public API docs. Check that the rule catches comments on their own line as well as beside code: ESLint's `no-inline-comments` covers only the second case, so a full ban needs a custom rule or script. Apply it with the ratchet below.
+2. **Estimate line savings** — report two totals: the lines saved by deleting every comment in scope, and the lines saved by this pass, broken down by category. Count only lines that disappear; a comment beside code saves none.
 3. **`/delete-comment` skill** — if the repository does not already have one, create a lightweight skill or script that can be re-invoked to repeat this audit on new code or unconverted sections.
 
 ## Decision Guide
@@ -133,8 +135,9 @@ If removing a comment makes the code confusing, keep the explanation unless a sm
 
 ## Ratchet Strategy
 
-Not every comment will be resolved in a single PR. Use a ratchet:
+Not every comment will be resolved in a single PR. Block new comments now and let the existing ones shrink over time:
 
-1. Record the current comment count at the start of the cleanup.
-2. Enforce that each subsequent PR does not increase the count beyond the recorded baseline.
-3. Decrease the baseline as comments are removed over time until zero (or only Decision Records remain).
+1. Record the comments that remain after the first pass as a baseline, per file where possible. A single total lets a new comment hide behind a deleted one.
+2. Make the rule fail CI when a file exceeds its baseline. A warning alone does not stop new comments. ESLint's bulk suppressions can hold the baseline for an ESLint rule.
+3. Lower the baseline whenever comments are removed, until only the allowed exceptions remain.
+4. Test the ratchet: add a comment and confirm that the check fails, then remove it.
