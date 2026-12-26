@@ -9,6 +9,7 @@ A collection of reusable Skills -- markdown-driven instructions that teach the A
 | [clean-comments](clean-comments/SKILL.md)                       | Review comment accuracy and usefulness in the requested scope                                                            |
 | [cloudflare-billing-audit](cloudflare-billing-audit/SKILL.md)   | Read-only audit of Cloudflare usage and code, ranked by worst-case monthly cost                                          |
 | [dictation-to-article](dictation-to-article/SKILL.md)           | Develop dictated or half-formed ideas into a finished article that keeps the author's voice                              |
+| [durable-object-alarms](durable-object-alarms/SKILL.md)         | Keep Durable Object alarm chains bounded: stop conditions, renewal limits, tests, and commit notes                       |
 | [english-grammar-rules](english-grammar-rules/SKILL.md)         | Punctuation and notation rules: Oxford comma, semicolons, dashes, hyphens, smart quotes, contractions, numbers, and more |
 | [imperfect-chinese-typing](imperfect-chinese-typing/SKILL.md)   | Rewrite Chinese text to read like a quick, unproofread message with sparse, believable typos                             |
 | [layout-shift-audit](layout-shift-audit/SKILL.md)               | Find and fix layout shifts on load and after interaction, with before/after videos                                       |

@@ -53,7 +53,7 @@ Scan the repository and every Wrangler configuration, including named environmen
 
 - Cron jobs that overlap or run more often than needed
 - Queue consumers that send to their own queue, high `max_retries`, and missing dead letter queues. Each retry is billed again.
-- Durable Object alarms that always reschedule themselves
+- Durable Object alarms that always reschedule themselves. Check them against `durable-object-alarms`.
 - Workers that call each other or their own public URL
 - Frontend polling with `setInterval`, especially in background tabs
 - Scripts or agents that call an API in a loop
