@@ -13,6 +13,7 @@ A collection of reusable Skills -- markdown-driven instructions that teach the A
 | [english-grammar-rules](english-grammar-rules/SKILL.md)         | Punctuation and notation rules: Oxford comma, semicolons, dashes, hyphens, smart quotes, contractions, numbers, and more |
 | [fluid-interfaces](fluid-interfaces/SKILL.md)                   | Interruptible, smooth web motion and gestures, plus iOS Safari and WeChat WebView fixes                                  |
 | [imperfect-chinese-typing](imperfect-chinese-typing/SKILL.md)   | Rewrite Chinese text to read like a quick, unproofread message with sparse, believable typos                             |
+| [instruction-context-audit](instruction-context-audit/SKILL.md) | Inventory agent-facing prose, enforce via lints/tests, ablation eval protocol                                            |
 | [layout-shift-audit](layout-shift-audit/SKILL.md)               | Find and fix layout shifts on load and after interaction, with before/after videos                                       |
 | [legal-risk-audit](legal-risk-audit/SKILL.md)                   | Audit launch legal risk: privacy, consent, tracking, email, subscriptions, uploads, licensing, and claims                |
 | [minimal-ui](minimal-ui/SKILL.md)                               | Build and review minimal product UI: less text and noise, clear layout, predictable behavior, consistent components      |
@@ -28,7 +29,6 @@ A collection of reusable Skills -- markdown-driven instructions that teach the A
 | [skeleton-ui-audit](skeleton-ui-audit/SKILL.md)                 | Choose and verify loading feedback and stable layouts                                                                    |
 | [state-machine-audit](state-machine-audit/SKILL.md)             | Audit explicit and implicit state transitions; fix issues when requested                                                 |
 | [typography-rules](typography-rules/SKILL.md)                   | Web typography: hierarchy, spacing, line length, type scale, font pairing, wrapping, and Chinese and mixed text          |
-| [instruction-context-audit](instruction-context-audit/SKILL.md) | Inventory agent-facing prose, enforce via lints/tests, ablation eval protocol                                            |
 
 ## Development
 
