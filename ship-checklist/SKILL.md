@@ -11,7 +11,7 @@ Use this as a risk-based review for the pages and features being launched. Mark 
 ## Layout and Responsiveness
 
 - [ ] No horizontal scrolling on any viewport (check 320px, 375px, 768px, 1024px, 1440px)
-- [ ] Relevant pages work at supported mobile sizes; interactive targets are usable
+- [ ] Relevant pages work at supported mobile sizes and between breakpoints; interactive targets are usable
 - [ ] No mobile overflow -- no elements wider than the viewport causing layout shift
 - [ ] Mobile navigation works, if the site has navigation
 - [ ] Logo is clickable and links to the homepage
@@ -23,7 +23,9 @@ Use this as a risk-based review for the pages and features being launched. Mark 
 - [ ] No placeholder text remaining (Lorem ipsum, "TODO", "TBD", sample data)
 - [ ] Copyright year is current or dynamically generated
 - [ ] Public page titles are distinct and descriptive
-- [ ] Key landing pages make their next action clear, if they have one
+- [ ] Key landing pages show their main call to action above the fold on mobile and desktop, if they have one
+- [ ] Long landing pages keep the main call to action reachable on mobile, for example with a sticky button that does not cover content, form fields, or the cookie banner
+- [ ] A real, monitored contact method is easy to find, plus a postal address where the law or the business requires one
 
 ## Navigation
 
@@ -38,7 +40,8 @@ Use this as a risk-based review for the pages and features being launched. Mark 
 - [ ] Pages intended for social sharing have an appropriate Open Graph image
 - [ ] Social metadata is present on pages intended for sharing
 - [ ] Favicons and app icons needed by supported platforms are present
-- [ ] Crawling and indexing settings match whether the site should be public, private, or staging
+- [ ] `robots.txt` exists and does not block public pages or the assets they need
+- [ ] Crawling and indexing settings match whether the site should be public, private, or staging; no staging `noindex` remains, and private pages do not rely on `robots.txt` for protection
 - [ ] A sitemap exists when it helps search engines discover public pages
 - [ ] Canonical URLs set where needed to avoid duplicate content
 
@@ -54,6 +57,7 @@ Use this as a risk-based review for the pages and features being launched. Mark 
 - [ ] Custom 404 page exists (branded, with navigation back to the site)
 - [ ] Loading states present where data is fetched asynchronously
 - [ ] Success messages shown after form submissions, signups, purchases
+- [ ] Key conversions lead to a thank you page or confirmation that says what happens next; it is not indexed, and reloading it does not repeat the action or count the conversion twice
 - [ ] Error messages shown for invalid inputs, failed submissions, network errors
 - [ ] Form validation is visible and accessible (not just color; include text messages)
 
@@ -69,8 +73,11 @@ Use this as a risk-based review for the pages and features being launched. Mark 
 If the site collects personal data, tracks users, takes payments, sends marketing email, or accepts uploads, use `legal-risk-audit` for a detailed review.
 
 - [ ] Privacy and consent requirements have been assessed for the data the site actually collects
-- [ ] Required legal pages and notices are present and reachable
-- [ ] Analytics is working if analytics is part of this launch
+- [ ] Privacy policy is present, linked from every page, and matches the data the site collects
+- [ ] Terms and conditions are present if the site has accounts, payments, or user content
+- [ ] A cookie banner is present if non-essential cookies or trackers need consent, and they stay blocked until the user agrees
+- [ ] Other required legal pages and notices are present and reachable
+- [ ] Analytics is installed and receives page views and key conversions, if analytics is part of this launch
 
 ## Audit Workflow
 
