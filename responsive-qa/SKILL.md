@@ -31,6 +31,22 @@ Enable touch emulation when testing phone and tablet widths. Check:
 - No tooltips or dropdowns that require a mouse hover to appear.
 - Scroll and swipe gestures work as expected.
 
+### Mobile Viewport Units
+
+Mobile browser toolbars expand and collapse, so the visible height changes. Check full-height sections, sheets, menus, and sticky footers in both toolbar states.
+
+| Unit  | Height it measures                    | Use for                                                        |
+| ----- | ------------------------------------- | -------------------------------------------------------------- |
+| `vh`  | Same as `lvh` on mobile               | Avoid for full-height mobile layouts                           |
+| `svh` | Toolbars expanded (smallest)          | Content that must be fully visible on load, such as a hero     |
+| `lvh` | Toolbars collapsed (largest)          | Backgrounds that may extend behind the toolbar                 |
+| `dvh` | Current height, changes with toolbars | Overlays and app shells that must always fill the visible area |
+
+- `100vh` can push bottom buttons behind the toolbar. Replace it with `svh` or `dvh`, and keep a `vh` fallback line before it if older browsers are supported.
+- `dvh` resizes elements as the toolbar moves, which can make content jump during scrolling. Prefer `svh` for in-flow content.
+- These units do not reliably account for the on-screen keyboard. Test forms with it open.
+- Desktop emulation does not reproduce moving toolbars. Confirm on a real device or simulator, or report it as not verified.
+
 ### Network Throttling
 
 Throttle to a slow 3G profile (roughly 400 kbps down, 400 ms RTT) and check:
@@ -51,6 +67,7 @@ For each page in scope:
 At each stage, look for:
 
 - Horizontal overflow or content clipped outside the viewport.
+- Full-height sections or bottom controls hidden behind mobile browser toolbars.
 - Text too small to read or too large for its container.
 - Overlapping elements, broken alignment, or collapsed layouts.
 - Interactive controls that are unreachable, too small, or obscured.
