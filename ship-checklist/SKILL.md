@@ -66,6 +66,8 @@ Use this as a risk-based review for the pages and features being launched. Mark 
 
 ## Legal and Analytics
 
+If the site has sign-ups, tracking, marketing email, subscriptions, or user uploads, use `legal-risk-audit` for a detailed review.
+
 - [ ] Privacy and consent requirements have been assessed for the data the site actually collects
 - [ ] Required legal pages and notices are present and reachable
 - [ ] Analytics is working if analytics is part of this launch
