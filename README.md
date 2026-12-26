@@ -7,6 +7,7 @@ A collection of reusable Skills -- markdown-driven instructions that teach the A
 | Skill                                                           | Description                                                                                                              |
 | --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
 | [clean-comments](clean-comments/SKILL.md)                       | Review comment accuracy and usefulness in the requested scope                                                            |
+| [dictation-to-article](dictation-to-article/SKILL.md)           | Develop dictated or half-formed ideas into a finished article that keeps the author's voice                              |
 | [english-grammar-rules](english-grammar-rules/SKILL.md)         | Punctuation and notation rules: Oxford comma, semicolons, dashes, hyphens, smart quotes, contractions, numbers, and more |
 | [imperfect-chinese-typing](imperfect-chinese-typing/SKILL.md)   | Rewrite Chinese text to read like a quick, unproofread message with sparse, believable typos                             |
 | [layout-shift-audit](layout-shift-audit/SKILL.md)               | Find and fix layout shifts on load and after interaction, with before/after videos                                       |
