@@ -20,7 +20,7 @@ A collection of reusable Skills -- markdown-driven instructions that teach the A
 | [ship-checklist](ship-checklist/SKILL.md)                       | Pre-launch checklist: layout, mobile, SEO, accessibility, error handling, performance, legal                             |
 | [skeleton-ui-audit](skeleton-ui-audit/SKILL.md)                 | Choose and verify loading feedback and stable layouts                                                                    |
 | [state-machine-audit](state-machine-audit/SKILL.md)             | Audit explicit and implicit state transitions; fix issues when requested                                                 |
-| [typography-rules](typography-rules/SKILL.md)                   | CSS typography conventions: hierarchy via size/weight, tabular-nums, text-box-trim, text-wrap                            |
+| [typography-rules](typography-rules/SKILL.md)                   | Web typography: hierarchy, spacing, line length, type scale, font pairing, wrapping, and Chinese and mixed text          |
 | [instruction-context-audit](instruction-context-audit/SKILL.md) | Inventory agent-facing prose, enforce via lints/tests, ablation eval protocol                                            |
 
 ## Development

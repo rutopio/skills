@@ -1,12 +1,21 @@
 ---
 
 name: typography-rules
-description: Review CSS typography for readable hierarchy, stable numbers, text color, wrapping, and text-box trimming. Use when asked to audit or refine text styles in a web interface.
+description: Set and review web typography, including hierarchy, spacing, line length and height, letter spacing, type scale, font choice and pairing, wrapping, tabular numbers, text color, and Chinese or mixed Chinese and Latin text. Use when asked to design, audit, or refine text styles, make text easier to read, choose fonts, or fix Chinese typesetting (字體排版, 中英混排).
 ---
 
 # Typography Rules
 
 A typography review guide for projects that use these conventions. Apply it when the user asks for typography work, and preserve the project's established design choices where they differ.
+
+## References
+
+Read only what the task needs:
+
+- [reference-layout-and-reading.md](reference-layout-and-reading.md): spacing, line length and height, letter spacing, alignment, type scale, and font choice.
+- [reference-chinese-and-mixed-text.md](reference-chinese-and-mixed-text.md): any interface that shows Chinese text.
+
+For font file size and loading, use `optimize-web-fonts`. For jumps when a web font replaces its fallback, use `layout-shift-audit`.
 
 ## Heading Hierarchy
 
@@ -144,6 +153,11 @@ Do not apply `text-wrap: balance` to long paragraphs -- it is designed for short
 
 ## Audit Checklist
 
+- [ ] Spacing groups each heading with the text it introduces
+- [ ] Long-form text has a comfortable line length and a line height to match
+- [ ] Each step in the type scale has a clear job
+- [ ] Fonts used together look balanced in size and weight
+- [ ] Chinese and mixed text has been checked against its reference, if present
 - [ ] Uppercase, letter spacing, and eyebrow labels are intentional and readable
 - [ ] Markdown content uses the same styles as the rest of the UI
 - [ ] Text colors meet contrast needs on their actual backgrounds
