@@ -8,6 +8,7 @@ A collection of reusable Skills -- markdown-driven instructions that teach the A
 | --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
 | [clean-comments](clean-comments/SKILL.md)                       | Review comment accuracy and usefulness in the requested scope                                                            |
 | [english-grammar-rules](english-grammar-rules/SKILL.md)         | Punctuation and notation rules: Oxford comma, semicolons, dashes, hyphens, smart quotes, contractions, numbers, and more |
+| [minimal-ui](minimal-ui/SKILL.md)                               | Build and review minimal product UI: less text and noise, clear layout, predictable behavior, consistent components      |
 | [no-use-effect](no-use-effect/SKILL.md)                         | Remove avoidable React Effects while preserving external synchronization                                                 |
 | [optical-icon-alignment](optical-icon-alignment/SKILL.md)       | Balance icon visual weight with blur tests, per-icon compensation, and stroke matching                                   |
 | [optimize-hot-paths](optimize-hot-paths/SKILL.md)               | Measure hot paths and address costly queries, parsing, regex use, or sequential async work                               |
