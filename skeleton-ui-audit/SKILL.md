@@ -1,7 +1,7 @@
 ---
 
 name: skeleton-ui-audit
-description: Audit and size skeleton/placeholder UIs so loading states show correctly shaped placeholders instead of blank screens or layout shifts. Measures real loaded UIs with Playwright, then sizes skeleton components to match. Use when the user asks to audit skeletons, fix loading states, add placeholder UIs, prevent layout shift during loading, or improve perceived performance.
+description: Audit and size skeleton/placeholder UIs so loading states show correctly shaped placeholders instead of blank screens or layout shifts. Measures real loaded UIs with Playwright, then sizes skeleton components to match. Use when the user asks to audit skeletons, fix loading states, add placeholder UIs, stop content jumping when it replaces a skeleton, or improve perceived performance.
 ---
 
 # Skeleton UI Audit
