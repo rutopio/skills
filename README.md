@@ -29,6 +29,7 @@ A collection of reusable Skills -- markdown-driven instructions that teach the A
 | [skeleton-ui-audit](skeleton-ui-audit/SKILL.md)                 | Choose and verify loading feedback and stable layouts                                                                    |
 | [state-machine-audit](state-machine-audit/SKILL.md)             | Audit explicit and implicit state transitions; fix issues when requested                                                 |
 | [typography-rules](typography-rules/SKILL.md)                   | Web typography: hierarchy, spacing, line length, type scale, font pairing, wrapping, and Chinese and mixed text          |
+| [ui-consistency-audit](ui-consistency-audit/SKILL.md)           | Audit and unify spacing, color, type, icons, and states, then upgrade design tokens and redesign to match                |
 
 ## Development
 

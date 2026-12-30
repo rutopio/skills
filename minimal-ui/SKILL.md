@@ -60,9 +60,20 @@ These rules are deliberately strict. Where `typography-rules` or `skeleton-ui-au
 - Never nest modals. Find or propose a different mechanism.
 - Keep tabs and filters in the URL so views can be shared and survive a refresh.
 
+## Usability
+
+Remove or fix anything that makes the user stop, interpret, or search. For each screen, check that:
+
+- **Affordance**: controls look usable, and static elements do not look clickable.
+- **Feedback**: every action shows what happened and what state the system is in now.
+- **Constraints**: the interface prevents invalid actions instead of reporting them afterwards.
+- **Mapping**: a control's position, direction, and order match what it affects.
+- **Self-evidence**: a first-time user can tell what the page is for and what to do next without instructions.
+
 ## Consistency
 
 - Use one design language across the whole product.
+- To unify spacing, tokens, and component states across screens, use `ui-consistency-audit`.
 - Reuse the existing component, and apply each change to all sibling pages.
 - Show logos instead of words whenever possible for brands, dependencies, and integrations. Give each logo an accessible name.
 - Use monospace only for literal machine text (code, commands, IDs) and for existing button and badge themes that already use it. Dropdown and menu options use the body font.
