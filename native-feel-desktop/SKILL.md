@@ -62,18 +62,22 @@ Do not suggest migrating an existing app just for feel; most of the rules here w
 | Tauri               | Smaller downloads and a Rust backend matter, and the team can test differences between system WebViews                                                      |
 | Custom native shell | The product depends on deep OS integration, such as floating panels or accessibility APIs, and the team can maintain its own windowing and messaging layers |
 
+Before committing to a custom shell, prototype the riskiest parts first: translucent windows, native tooltips over WebView content, and floating panels that do not steal focus.
+
 Whatever the stack, keep the UI in the WebView, let the native side own windows, hotkeys, menus, and tray, and define the messages between them in one typed place.
 
 ## Memory and Speed
 
-- Measure on a low-memory machine, with the window open and hidden. Add up all processes, but remember that shared memory is counted more than once.
-- Load windows and features on demand. Close inactive windows after a grace period, so quick returns stay instant.
+- Measure on a low-memory machine, with the window open and hidden, and after typical use rather than only at launch.
+- Add up all processes, but remember that shared memory is counted more than once. On macOS, track `phys_footprint` for each process, and use Memory Pressure to judge whether the system is struggling.
+- Separate the fixed cost from your own. Raycast measured about 50 MB for an empty WebView and 12 MB for a bare Node.js process on macOS. Measure your own baseline, then work on what sits above it: loaded modules, the JavaScript heap, icons, and decoded images.
+- Give each window its own entry point, so it loads only its own code. Load windows and features on demand. Close inactive windows after a grace period, so quick returns stay instant.
 - Move heavy work, such as indexing or parsing, out of the UI process.
 - Preload only what causes a visible delay on first use.
 
 ## Review
 
-1. Run the packaged app on each supported OS. A browser tab or a dev build can hide or create problems.
+1. Run the packaged app on each supported OS. A browser tab or a dev build can hide or create problems. On Windows, include a modest machine, such as an older CPU with 8 GB of RAM and a 4K display.
 2. Place it beside a native app and compare pointer, hover, focus, menus, settings, popovers at the window edge, and window behavior.
 3. Record the screen when checking flicker, and step through the frames.
 4. Fix behavior before visual details, and recheck on the other platform after each shared change.
